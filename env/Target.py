@@ -12,7 +12,7 @@ class Target:
     def reset(self):
         if self.model.pos_mode == 3:
             new_pos = self.model.get_random_cell()
-            self.model.grid.move_agent(self, new_pos)
+            self.model.grid.move(self, new_pos)
 
     # def target_reached(self, agent):
     #     ax, ay = agent.pos

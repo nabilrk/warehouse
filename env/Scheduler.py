@@ -1,14 +1,4 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Tue Dec  5 15:19:10 2017
-
-@author: nabil
-"""
-from mesa.time import SimultaneousActivation
-
 class Scheduler:
-
     def __init__(self, model):
         self.time = 0
         self.steps = 0

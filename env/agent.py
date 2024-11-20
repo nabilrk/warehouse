@@ -83,7 +83,7 @@ class Agent:
 
     def move(self, action):
         new_position = self.get_new_position(action)
-        self.model.grid.move_agent(self, new_position)
+        self.model.grid.move(self, new_position)
 
     def assign_box(self):
         for i, obj in enumerate(self.model.objects):
@@ -225,7 +225,7 @@ class Agent:
             new_pos = self.start_pos
         else:
             new_pos = self.model.get_random_cell()
-        self.model.grid.move_agent(self, new_pos)
+        self.model.grid.move(self, new_pos)
         return self.get_percept(), reward, status
     
     def __str__(self):

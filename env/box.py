@@ -34,7 +34,7 @@ class Box:
             new_pos = self.start_pos
         else:
             new_pos = self.model.get_random_cell()
-        self.model.grid.move_agent(self, new_pos)
+        self.model.grid.move(self, new_pos)
 
     # step function is invoked by the agent's step function
     def step(self, action):
@@ -87,7 +87,7 @@ class Box:
     def move(self, action):
         new_position = self.get_new_position(action)
         if not self.terminal():
-            self.model.grid.move_agent(self, new_position)
+            self.model.grid.move(self, new_position)
 
     def terminal(self):
         return self.pos == self.model.goal.pos

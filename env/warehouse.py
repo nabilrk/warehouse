@@ -1,6 +1,5 @@
-# from mesa import Model
 from pettingzoo import ParallelEnv
-from mesa.space import MultiGrid
+from env.grid import Grid
 import pygame
 from env.agent import Agent
 from env.target import Target
@@ -46,7 +45,7 @@ class Warehouse(ParallelEnv):
         self.pos_label = {0: "Initial location fixed for agent, box and goal", 1: "Random initial location for agent only", 
                           2: "Random initial location for agent and obstacle only", 3: "Random initial location for agent, obstacle and target"}
         self.num_actions = len(self.get_action_space())
-        self.grid = MultiGrid(width, height, False)
+        self.grid = Grid(width, height)
         self.schedule = Scheduler(self)
         # self.agents = self.schedule.agents
         self.yticks = np.arange(-0.5, height+0.5, 1)
@@ -63,7 +62,7 @@ class Warehouse(ParallelEnv):
             x,y = self.get_random_cell()
         else:
             x,y = (self.width//2, self.height//2)
-        self.grid.place_agent(ga, (x, y))
+        self.grid.place(ga, (x, y))
         ga.pos = (x, y)
         self.goal = ga
 
@@ -76,7 +75,7 @@ class Warehouse(ParallelEnv):
             oa = Box(i, self, min_helpers)
             # oa.start_pos = self.get_random_cell(False, True)
             oa.start_pos = self.get_random_cell()
-            self.grid.place_agent(oa,oa.start_pos)
+            self.grid.place(oa,oa.start_pos)
             self.objects.append(oa)
         random.seed(None)
 
@@ -91,15 +90,15 @@ class Warehouse(ParallelEnv):
             ba.start_pos = self.get_random_cell()
             # ba.start_pos =  (self.width//2, self.height//2)
             self.schedule.add(ba)
-            self.grid.place_agent(ba,ba.start_pos)
+            self.grid.place(ba,ba.start_pos)
 
     def get_random_cell(self, edge=False, exclude_target=False):
         if edge:
-            x = random.choice([0, self.grid.width-1])
-            y = random.choice([0, self.grid.height-1])
+            x = random.choice([0, self.width-1])
+            y = random.choice([0, self.height-1])
         else:
-            x = random.randrange(self.grid.width)
-            y = random.randrange(self.grid.height)
+            x = random.randrange(self.width)
+            y = random.randrange(self.height)
         if exclude_target and (x,y) == self.goal.pos:
             x, y = self.get_random_cell()
         return x,y
