@@ -1,16 +1,18 @@
-from mesa import Model
+# from mesa import Model
+from pettingzoo import ParallelEnv
 from mesa.space import MultiGrid
-from Worker import Worker
-from Target import Target
-from Object import Object
-from Scheduler import Scheduler
+import pygame
+from env.Worker import Worker
+from env.Target import Target
+from env.Object import Object
+from env.Scheduler import Scheduler
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 import torch
 
 
-class Warehouse(Model):
+class Warehouse(ParallelEnv):
     # pos_mode = 0 all fixed
     # pos_mode = 1 agent initial position is random
     # pos_mode = 2 agent and obstacle initial position is random
@@ -20,6 +22,8 @@ class Warehouse(Model):
     # env_mode = 2 partially observable environment with communication
 
     def __init__(self,num_agents=2,num_objects=1,width=3,height=3,pos_mode=1,env_mode=2, min_helpers=2):
+        self.agents = [f"agent_{i}" for i in range(num_agents)]
+        self.possible_agents = self.agents[:]
         self.width = width
         self.height = height
         self.pos_mode = pos_mode
@@ -33,7 +37,7 @@ class Warehouse(Model):
         else: # state space size for partially observable environment
             self.state_space_size = num_agents*2+4
         self.running = True
-        self.num_agents = num_agents
+        
         self.num_objects = num_objects
         self.min_helpers = min_helpers
         self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "lift", 5: "stay"}
@@ -43,6 +47,7 @@ class Warehouse(Model):
         self.num_actions = len(self.get_action_space())
         self.grid = MultiGrid(width, height, False)
         self.schedule = Scheduler(self)
+        # self.agents = self.schedule.agents
         self.yticks = np.arange(-0.5, height+0.5, 1)
         self.xticks = np.arange(-0.5, width+0.5, 1)
         self.objects = []
@@ -125,6 +130,7 @@ class Warehouse(Model):
         return observations, rewards, dones
 
     def reset(self, full_reset=True):
+        self.agents = self.possible_agents[:]
         self.num_episodes += 1
         self.phase_completed = False
         state_list = self.schedule.reset()
@@ -138,7 +144,48 @@ class Warehouse(Model):
             dones.append(done)
         return observations, rewards, dones
 
-    def render(self,title='',msg='',save='default.png',figname='default.png'):
+    def render(self, mode='human'):
+        if self.render_mode == 'human':
+            self._render_frame()
+        elif self.render_mode == 'rgb_array':
+            self._render()
+            # self.grid.render()
+
+    def _render_frame(self):
+        window_size_factor = 64
+        window_height, window_width = self.height * window_size_factor, self.width * window_size_factor
+        pygame.init()
+        pygame.display.init()
+        self.window = pygame.display.set_mode((window_width, window_height))
+        self.clock = pygame.time.Clock()
+        canvas = pygame.Surface((window_width, window_height))
+        canvas.fill((255, 255, 255))
+        # window_size_factor, window_size_factor = window_height // self.height, window_width // self.width
+        # draw target
+        tx, ty = self.target.pos
+        pygame.draw.rect(canvas, self.target.color, pygame.Rect(tx * window_size_factor, ty * window_size_factor, window_size_factor, window_size_factor))
+
+        # draw agents
+        for agent in self.agents:
+            # agent = self.agent_collection[agent_id]
+            agent_x, agent_y = agent.pos
+            pygame.draw.circle(canvas, agent.color, agent.center(), agent.radius)
+ 
+        # draw box as small brown rectangle
+        for box in self.boxes:
+            box_x, box_y = box.pos
+            pygame.draw.rect(canvas, box.color, pygame.Rect(box_x * window_size_factor + window_size_factor//4, box_y * window_size_factor+ window_size_factor//4, window_size_factor//2, window_size_factor//2))
+  
+        # add some grid lines
+        for i in range(1, self.width+1):
+            pygame.draw.line(canvas, (0, 0, 0), (0, i * window_size_factor), (window_width, i * window_size_factor))
+            pygame.draw.line(canvas, (0, 0, 0), (i * window_size_factor, 0), (i * window_size_factor, window_height))
+        self.window.blit(canvas, canvas.get_rect())
+        pygame.event.pump()
+        pygame.display.update()
+        self.clock.tick(self.metadata["render_fps"])
+
+    def _render(self,title='',msg='',save='default.png',figname='default.png'):
         plt.clf()
         ax = plt.gca()
         agents = []

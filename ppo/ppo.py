@@ -10,9 +10,9 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.tensorboard import SummaryWriter
-from Environment import Environment
+from env.warehouse import Warehouse
 from arguments import parse_args
-from nn_model import ANN
+from ppo.nn_model import ANN
 
 import os
 
@@ -54,8 +54,9 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Environment(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
+    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
     num_agents = env.num_agents
+    print(f"num_agents={env.agents}")
     num_actions = env.num_actions
     observation_size = env.state_space_size
 
@@ -65,7 +66,7 @@ def train():
     # Example usage
     nn_model_file = "ann.pth"
     delete_file(nn_model_file)
-
+    print(args.num_steps, num_agents, observation_size)
     obs = torch.zeros((args.num_steps, num_agents, observation_size)).to(device)
     actions = torch.zeros((args.num_steps, num_agents)).to(device)
     logprobs = torch.zeros((args.num_steps, num_agents)).to(device)
@@ -234,7 +235,7 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Environment(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
+    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
     ann = torch.load("ann.pth")
     ann.eval()
     num_episodes = 10

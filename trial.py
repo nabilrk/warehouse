@@ -2,7 +2,7 @@
 # Nabil Khan
 # September 20, 2021
 
-from Environment import Environment
+from env.Warehouse import Warehouse
 import os
 
 # {0: "up", 1: "down", 2: "left", 3: "right", 4: "lift", 5: "stay"}

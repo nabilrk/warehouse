@@ -1,9 +1,3 @@
-# Worker.py
-# Nabil Khan
-# September 20, 2021
-
-# Represents an agent in an environment
-
 from mesa import Agent
 import random
 
