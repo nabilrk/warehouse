@@ -1,16 +1,17 @@
-from mesa import Agent
 import random
 
-class Worker(Agent):
+class Agent:
     """An agent with fixed initial wealth."""
     def __init__(self, unique_id, model, loadtype=None):
-        super().__init__(unique_id, model)
+        self.unique_id = unique_id
+        self.model = model
         self.agenttype = "Worker"
         self.loadtype = loadtype
         self.color = "blue"
         self.layer = 1
         self.radius = 0.5
         self.start_pos = None
+        self.pos = self.start_pos
         self.collision = False
         # flag for tracking if agent reach box; used for giving reward once
         self.found = [False] * self.model.get_num_objects()

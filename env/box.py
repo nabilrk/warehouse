@@ -1,15 +1,17 @@
 import numpy as np
-from mesa import Agent
 
-class Object(Agent):
+class Box:
     def __init__(self,unique_id,model,min_helpers):
-        super().__init__(unique_id, model)
+        self.unique_id = unique_id
+        self.model = model
+        self.min_helpers = min_helpers
         self.agenttype = "object"
         self.color = "chocolate"
         self.reward = 0
         self.layer = 0
         self.radius = 0.5
         self.start_pos = None
+        self.pos = self.start_pos
         self.min_helpers = min_helpers
         self.num_helpers = 0
         # action count keeps track of all the actions on the object from the agents

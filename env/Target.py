@@ -1,20 +1,13 @@
-# Target.py
-# Nabil Khan
-# September 20, 2021
-
-# Represents a target in the environment
-
-from mesa import Agent
-
-class Target(Agent):
+class Target:
     def __init__(self, unique_id, model):
-        super().__init__(unique_id, model)
-        # self.unique_id, self.model = unique_id, model
+        self.unique_id = unique_id
+        self.model = model
         self.agenttype = "Target"
         self.color = "lime"
         self.reward = 10
         self.layer = 0
         self.radius = 0.75
+        self.pos = None
 
     def reset(self):
         if self.model.pos_mode == 3:

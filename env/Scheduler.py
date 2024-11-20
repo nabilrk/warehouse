@@ -7,7 +7,13 @@ Created on Tue Dec  5 15:19:10 2017
 """
 from mesa.time import SimultaneousActivation
 
-class Scheduler(SimultaneousActivation):
+class Scheduler:
+
+    def __init__(self, model):
+        self.time = 0
+        self.steps = 0
+        self.agents = []
+        self.model = model
 
     def step(self,action_list):
         state_list = []
@@ -82,3 +88,5 @@ class Scheduler(SimultaneousActivation):
         lift_counts = [obj.get_lift_count() for obj in self.model.get_objects()]
         return lift_counts
     
+    def add(self, agent):
+        self.agents.append(agent)

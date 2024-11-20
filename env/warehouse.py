@@ -2,14 +2,13 @@
 from pettingzoo import ParallelEnv
 from mesa.space import MultiGrid
 import pygame
-from env.Worker import Worker
-from env.Target import Target
-from env.Object import Object
-from env.Scheduler import Scheduler
+from env.agent import Agent
+from env.target import Target
+from env.box import Box
+from env.scheduler import Scheduler
 import matplotlib.pyplot as plt
 import numpy as np
 import random
-import torch
 
 
 class Warehouse(ParallelEnv):
@@ -65,6 +64,7 @@ class Warehouse(ParallelEnv):
         else:
             x,y = (self.width//2, self.height//2)
         self.grid.place_agent(ga, (x, y))
+        ga.pos = (x, y)
         self.goal = ga
 
         if self.pos_mode in [0,1]:
@@ -73,7 +73,7 @@ class Warehouse(ParallelEnv):
             random.seed(None)
         # place objects
         for i in range(self.num_objects):
-            oa = Object(i, self, min_helpers)
+            oa = Box(i, self, min_helpers)
             # oa.start_pos = self.get_random_cell(False, True)
             oa.start_pos = self.get_random_cell()
             self.grid.place_agent(oa,oa.start_pos)
@@ -87,7 +87,7 @@ class Warehouse(ParallelEnv):
             random.seed(None)
 
         for i in range(self.num_agents):
-            ba = Worker(i,self)
+            ba = Agent(i,self)
             ba.start_pos = self.get_random_cell()
             # ba.start_pos =  (self.width//2, self.height//2)
             self.schedule.add(ba)
