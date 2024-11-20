@@ -20,6 +20,7 @@ class Warehouse(ParallelEnv):
     # env_mode = 0 fully observable environment
     # env_mode = 1 partially observable environment
     # env_mode = 2 partially observable environment with communication
+    metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 1}
 
     def __init__(self,num_agents=2,num_objects=1,width=3,height=3,pos_mode=1,env_mode=2, min_helpers=2):
         self.agents = [f"agent_{i}" for i in range(num_agents)]
@@ -28,6 +29,7 @@ class Warehouse(ParallelEnv):
         self.height = height
         self.pos_mode = pos_mode
         self.env_mode = env_mode
+        self.render_mode = 'human'
         self.train = True
         if env_mode == 0: # state space size for fully observable environment
             self.state_space_size = self.width*self.height + 1
@@ -162,17 +164,18 @@ class Warehouse(ParallelEnv):
         canvas.fill((255, 255, 255))
         # window_size_factor, window_size_factor = window_height // self.height, window_width // self.width
         # draw target
-        tx, ty = self.target.pos
-        pygame.draw.rect(canvas, self.target.color, pygame.Rect(tx * window_size_factor, ty * window_size_factor, window_size_factor, window_size_factor))
+        tx, ty = self.goal.pos
+        pygame.draw.rect(canvas, self.goal.color, pygame.Rect(tx * window_size_factor, ty * window_size_factor, window_size_factor, window_size_factor))
 
         # draw agents
-        for agent in self.agents:
+        for agent in self.schedule.agents:
             # agent = self.agent_collection[agent_id]
             agent_x, agent_y = agent.pos
-            pygame.draw.circle(canvas, agent.color, agent.center(), agent.radius)
+            # pygame.draw.circle(canvas, agent.color, agent.center(), agent.radius)
+            pygame.draw.circle(canvas, agent.color, (agent_x * window_size_factor + window_size_factor // 2, agent_y * window_size_factor + window_size_factor // 2), min(window_size_factor, window_size_factor) // 3)
  
         # draw box as small brown rectangle
-        for box in self.boxes:
+        for box in self.objects:
             box_x, box_y = box.pos
             pygame.draw.rect(canvas, box.color, pygame.Rect(box_x * window_size_factor + window_size_factor//4, box_y * window_size_factor+ window_size_factor//4, window_size_factor//2, window_size_factor//2))
   
