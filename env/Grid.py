@@ -1,4 +1,5 @@
 class Grid:
+    
     def __init__(self, width, height):
         self.shape = width, height
         self.space = self.initialize(width, height)
