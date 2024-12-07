@@ -18,7 +18,7 @@ class Warehouse(ParallelEnv):
     # env_mode = 0 fully observable environment
     # env_mode = 1 partially observable environment
     # env_mode = 2 partially observable environment with communication
-    metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 1}
+    metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
 
     def __init__(self,num_agents=2,num_objects=1,width=3,height=3,pos_mode=1,env_mode=2, min_helpers=2):
         self.agents = [f"agent_{i}" for i in range(num_agents)]
