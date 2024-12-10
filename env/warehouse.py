@@ -20,7 +20,7 @@ class Warehouse(ParallelEnv):
     # env_mode = 2 partially observable environment with communication
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
 
-    def __init__(self,num_agents=2,num_objects=1,width=3,height=3,pos_mode=1,env_mode=2, min_helpers=2):
+    def __init__(self,num_agents=2,num_objects=1,width=3,height=3,pos_mode=1,env_mode=2, min_helpers=2, fps=4):
         self.agents = [f"agent_{i}" for i in range(num_agents)]
         self.possible_agents = self.agents[:]
         self.width = width
@@ -54,6 +54,7 @@ class Warehouse(ParallelEnv):
         self.phase_completed = False
         self.wait = False
         self.num_episodes = 0
+        self.metadata["render_fps"] = fps
 
         # place goals
         ga = Target(0, self)

@@ -64,10 +64,10 @@ class Box:
         new_pos = self.pos
         # up
         if action == 0:
-            new_pos =  x,y+1
+            new_pos =  x,y-1
         # down
         elif action == 1:
-            new_pos =  x,y-1
+            new_pos =  x,y+1
         # left
         elif action == 2:
             new_pos =  x-1,y

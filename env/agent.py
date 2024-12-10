@@ -61,10 +61,10 @@ class Agent:
         new_pos = self.pos
         # up
         if action == 0:
-            new_pos =  x,y+1
+            new_pos =  x,y-1
         # down
         elif action == 1:
-            new_pos =  x,y-1
+            new_pos =  x,y+1
         # left
         elif action == 2:
             new_pos =  x-1,y
@@ -115,7 +115,7 @@ class Agent:
             self.found[self.loadtype] = True
         return state,reward,status
 
-    def get_reward(self):
+    def get_reward2(self):
         reward = None
         # if self.loadtype != None:
         #     reward = 25.0
@@ -124,6 +124,15 @@ class Agent:
         # elif self.loadtype != None and not self.model.objects[self.loadtype].moved and self.model.objects[self.loadtype].pos == self.model.goal.pos:
         #     reward = 1.0
         if self.loadtype != None and self.model.objects[self.loadtype].pos == self.model.goal.pos:
+            reward = 1.0
+        elif self.collision:
+            reward = -0.05
+        else:
+            reward = -0.01
+        return reward
+    
+    def get_reward(self):
+        if self.pos == self.model.goal.pos:
             reward = 1.0
         elif self.collision:
             reward = -0.05
@@ -208,13 +217,16 @@ class Agent:
         percept = self.get_observation()
         return percept
 
-    def get_status(self):
+    def get_status2(self):
         # goal_reached = self.loadtype != None and self.model.objects[self.loadtype].pos == self.model.goal.pos
         goal_reached = all([obj.terminal() for obj in self.model.objects])
         # fail condition - agent moved to the box but moved away
         object_lost = self.loadtype != None and self.found[self.loadtype] and self.pos != self.model.objects[self.loadtype].pos
         # print(object_lost)
         return goal_reached or object_lost
+    
+    def get_status(self):
+        return self.pos == self.model.goal.pos
 
     def reset(self):
         self.found = [False] * self.model.get_num_objects()
