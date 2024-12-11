@@ -54,7 +54,7 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
+    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, fps=args.fps)
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
     num_actions = env.num_actions
@@ -235,7 +235,7 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
+    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, fps=args.fps)
     ann = torch.load("ann.pth")
     ann.eval()
     num_episodes = 10

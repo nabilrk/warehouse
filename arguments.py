@@ -1,6 +1,8 @@
 import argparse
 import os
-from distutils.util import strtobool
+# from distutils.util import strtobool
+def strtobool(v):
+    return v.lower() in ["yes", "true", "t", "1"]
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -15,6 +17,7 @@ def parse_args():
     parser.add_argument("--pos_mode", type=int, default=0, help="position mode of the environment")
     parser.add_argument("--env_mode", type=int, default=1, help="environment mode")
     parser.add_argument("--min_helpers", type=int, default=2, help="minimum number of helpers")
+    parser.add_argument("--fps", type=int, default=4, help="frames per second")
     parser.add_argument("--exp-name", type=str, default=os.path.basename(__file__).rstrip(".py"),
         help="the name of this experiment")
     parser.add_argument("--seed", type=int, default=1,
@@ -35,7 +38,7 @@ def parse_args():
     # Algorithm specific arguments
     parser.add_argument("--env-id", type=str, default="Warehouse",
         help="the id of the environment")
-    parser.add_argument("--total-timesteps", type=int, default=1000000,
+    parser.add_argument("--total-timesteps", type=int, default=100000,
         help="total timesteps of the experiments")
     parser.add_argument("--learning-rate", type=float, default=2.5e-4,
         help="the learning rate of the optimizer")
