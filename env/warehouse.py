@@ -3,11 +3,11 @@ from env.grid import Grid
 import pygame
 from env.agent import Agent
 from env.target import Target
-from random import seed, randrange 
+import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self,num_agents=2,width=3,height=3,fps=4):
+    def __init__(self,num_agents=2,width=3,height=3,fps=4, seed=None):
         self.agents = []
         self.width, self.height = width, height
         self.render_mode = 'human'
@@ -17,7 +17,7 @@ class Warehouse(ParallelEnv):
         self.grid = Grid(width, height)
         self.num_episodes = 0
         self.metadata["render_fps"] = fps
-
+        self.seed = seed
         # place goals
         ga = Target(0, self)
         x,y = (self.width//2, self.height//2)
@@ -26,7 +26,7 @@ class Warehouse(ParallelEnv):
         self.goal = ga
 
         # place agents
-        seed(10)
+        random.seed(20)
         for i in range(num_agents):
             ba = Agent(i,self)
             ba.start_pos = self.get_random_cell()
@@ -35,7 +35,7 @@ class Warehouse(ParallelEnv):
         self.possible_agents = self.agents[:]
 
     def get_random_cell(self):
-        x,y = randrange(self.width), randrange(self.height)
+        x,y = random.randrange(self.width), random.randrange(self.height)
         if (x,y) == self.goal.pos:
             x, y = self.get_random_cell()
         return x,y
@@ -127,3 +127,6 @@ class Warehouse(ParallelEnv):
 
     def get_num_actions(self):
         return len(self.get_action_space())
+    
+    def terminal(self):
+        return all([agent.terminal() for agent in self.agents])

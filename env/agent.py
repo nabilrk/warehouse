@@ -53,7 +53,7 @@ class Agent:
         return self.get_observation(),self.get_reward(),self.get_status()
 
     def get_reward(self):
-        if self.pos == self.model.goal.pos:
+        if self.terminal():
             reward = 1.0
         elif self.collision:
             reward = -0.05
@@ -80,3 +80,6 @@ class Agent:
     
     def get_statistics(self):
         return self.statistics
+    
+    def terminal(self):
+        return self.pos == self.model.goal.pos
