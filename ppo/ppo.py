@@ -240,23 +240,27 @@ def test():
     ann.eval()
     num_episodes = 10
     episodic_reward = []
+    max_episode_length = 25
     with torch.no_grad():
         for episode in range(num_episodes):
-            episodic_return = 0.0
+            i, episodic_return = 0, 0.0
+            terminal, truncate = False, False
             obs, _, _ = env.reset()
             env.render()
             obs = torch.tensor(obs).to(device)
-            terms = [False] * env.num_agents
-            for i in range(25):
-                actions, logprobs, _, values = ann.get_action_and_value(obs)
+            # terms = [False] * env.num_agents
+            while not (terminal or truncate):
+                actions, _, _, _ = ann.get_action_and_value(obs)
                 obs, rewards, terms = env.step(actions.tolist())
                 obs = torch.tensor(obs).to(device)
                 env.render()
+                i += 1
                 episodic_return += sum(rewards)
                 episodic_reward.append(episodic_return)
-                if any(terms):
-                    print("Episodic return: ", episodic_return)
-                    break
+                terminal, truncate = all(terms), i == max_episode_length
+                if terminal or truncate:
+                    print(f"episode {episode} episodic_return={episodic_return}")
+
 
     average_reward = sum(episodic_reward)/num_episodes
     print(f"Average reward for {num_episodes} is {average_reward:.0%}")

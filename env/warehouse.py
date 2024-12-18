@@ -20,16 +20,18 @@ class Warehouse(ParallelEnv):
         self.seed = seed
         # place goals
         ga = Target(0, self)
-        x,y = (self.width//2, self.height//2)
+        # x,y = (self.width//2, self.height//2)
+        x,y = self.width-1, self.height-1
         self.grid.place(ga, (x, y))
         ga.pos = (x, y)
         self.goal = ga
 
         # place agents
-        random.seed(20)
+        # random.seed(20)
         for i in range(num_agents):
             ba = Agent(i,self)
-            ba.start_pos = self.get_random_cell()
+            # ba.start_pos = self.get_random_cell()
+            ba.start_pos = (0,0) if i%2 == 0 else (self.height-1,0)
             self.agents.append(ba)
             self.grid.place(ba,ba.start_pos)
         self.possible_agents = self.agents[:]
