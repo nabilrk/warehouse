@@ -11,6 +11,8 @@ class Agent:
         self.pos = self.start_pos
         self.collision = False
         self.statistics = [0]*self.model.get_num_actions()
+        self.goal_reached = False
+        self.moved = False
 
     def sample(self):
         action = random.choice(self.model.get_action_space())
@@ -39,6 +41,10 @@ class Agent:
         if self.model.grid.out_of_bounds(new_pos):
             new_pos = self.pos
             self.collision = True
+        elif action == 5:
+            self.moved = False
+        else:
+            self.moved = True
         return new_pos
 
     def move(self, action):
@@ -50,11 +56,16 @@ class Agent:
         self.collision = False
         self.statistics[action] += 1
         self.move(action)
-        return self.get_observation(),self.get_reward(),self.get_status()
+        self.action = action
+        self.goal_reached = self.get_status()
+        return self.get_observation(), self.get_reward(), self.get_status()
 
     def get_reward(self):
-        if self.terminal():
+        if self.terminal() and not self.goal_reached:
             reward = 1.0
+            self.goal_reached = True
+        elif self.action == 5:
+            reward = 0.0
         elif self.collision:
             reward = -0.05
         else:
@@ -70,6 +81,7 @@ class Agent:
         return self.pos == self.model.goal.pos
 
     def reset(self):
+        self.goal_reached = False
         new_pos = self.start_pos
         self.model.grid.move(self, new_pos)
         return self.get_observation(), 0.0, False

@@ -122,7 +122,7 @@ def train():
                 print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, action {action.tolist()}, episodic_return={total_reward}")
             writer.add_scalar(f"charts/episodic_return", total_reward, global_step)
                 # writer.add_scalar(f"charts/episodic_length-player{player_idx}", item["episode"]["l"], global_step)
-            if any(done):
+            if all(done):
                 next_obs, _, done = env.reset()
                 next_obs = torch.Tensor(next_obs).to(device)
                 next_done = 0
@@ -238,7 +238,7 @@ def test():
     env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, fps=args.fps, seed=args.seed)
     ann = torch.load("ann.pth")
     ann.eval()
-    num_episodes = 10
+    num_episodes = 1
     episodic_reward = []
     max_episode_length = 25
     with torch.no_grad():
@@ -252,14 +252,14 @@ def test():
             while not (terminal or truncate):
                 actions, _, _, _ = ann.get_action_and_value(obs)
                 obs, rewards, terms = env.step(actions.tolist())
+                print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}")
                 obs = torch.tensor(obs).to(device)
                 env.render()
                 i += 1
                 episodic_return += sum(rewards)
                 episodic_reward.append(episodic_return)
                 terminal, truncate = all(terms), i == max_episode_length
-                if terminal or truncate:
-                    print(f"episode {episode} episodic_return={episodic_return}")
+            print(f"episode {episode} episodic_return={episodic_return}")
 
 
     average_reward = sum(episodic_reward)/num_episodes
