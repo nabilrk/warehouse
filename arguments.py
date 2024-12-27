@@ -12,6 +12,7 @@ def parse_args():
     parser.add_argument("--num_objects", type=int, default=1, help="number of boxes")
     parser.add_argument("--width", type=int, default=4, help="horizontal size of the 2D grid")
     parser.add_argument("--height", type=int, default=3, help="vertical size of the 2D grid")
+    parser.add_argument("--max_cycle", type=int, default=100, help="maximum number of cycles per episode")
     parser.add_argument("--render", action = 'store_true', help='render the environment')
     parser.add_argument("--debug", action = 'store_true', help='render the environment')
     parser.add_argument("--pos_mode", type=int, default=0, help="position mode of the environment")
@@ -46,6 +47,7 @@ def parse_args():
         help="the number of parallel game environments")
     parser.add_argument("--num-steps", type=int, default=128,
         help="the number of steps to run in each environment per policy rollout")
+    parser.add_argument("--num_episodes", type=int, default=10, help="number of episodes for testing")
     parser.add_argument("--anneal-lr", type=lambda x: bool(strtobool(x)), default=True, nargs="?", const=True,
         help="Toggle learning rate annealing for policy and value networks")
     parser.add_argument("--gamma", type=float, default=0.99,

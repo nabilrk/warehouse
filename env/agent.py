@@ -13,10 +13,25 @@ class Agent:
         self.statistics = [0]*self.model.get_num_actions()
         self.goal_reached = False
         self.moved = False
+        self.timestep = 0
 
     def sample(self):
         action = random.choice(self.model.get_action_space())
         return action
+    
+    def optimal(self):
+        x,y = self.pos
+        gx,gy = self.model.goal.pos
+        if x < gx:
+            return 3
+        elif x > gx:
+            return 2
+        elif y < gy:
+            return 1
+        elif y > gy:
+            return 0
+        else:
+            return 4
     
     def get_new_position(self, action):
         x,y = self.pos
@@ -33,15 +48,15 @@ class Agent:
         # right
         elif action == 3:
             new_pos =  x+1,y
-        # pick
-        elif action > 3:
+        # stay
+        elif action == 4:
             new_pos =  x,y
         else:
             raise Exception("ERROR: Invalid action")
         if self.model.grid.out_of_bounds(new_pos):
             new_pos = self.pos
             self.collision = True
-        elif action == 5:
+        elif action == 4:
             self.moved = False
         else:
             self.moved = True
@@ -53,23 +68,23 @@ class Agent:
 
     # moves the agent
     def step(self, action):
+        self.action = action
         self.collision = False
+        self.timestep += 1
         self.statistics[action] += 1
         self.move(action)
-        self.action = action
-        self.goal_reached = self.get_status()
-        return self.get_observation(), self.get_reward(), self.get_status()
+        return self.get_observation(), self.get_reward(), self.get_status(), self.timestep >= self.model.max_cycle
 
     def get_reward(self):
         if self.terminal() and not self.goal_reached:
             reward = 1.0
             self.goal_reached = True
-        elif self.action == 5:
-            reward = 0.0
         elif self.collision:
             reward = -0.05
-        else:
+        elif self.moved:
             reward = -0.01
+        else:
+            reward = 0.0
         return reward
 
     def get_observation(self):
@@ -79,12 +94,14 @@ class Agent:
 
     def get_status(self):
         return self.pos == self.model.goal.pos
-
+    
     def reset(self):
+        self.timestep = 0
+        self.moved = False
         self.goal_reached = False
         new_pos = self.start_pos
         self.model.grid.move(self, new_pos)
-        return self.get_observation(), 0.0, False
+        return self.get_observation(), 0.0, False, False
     
     def __str__(self):
         output = f"{self.agenttype} {self.unique_id}"

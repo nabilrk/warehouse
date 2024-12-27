@@ -1,9 +1,2 @@
-running:
-5x5 2 agents 1,000,000 timesteps; one agent learns to get to the goal
+December 26, 2024
 
-run the following experiments:
-3x3 2 agents; successful
-3x3 3 agents; only 1 agent learn to get to goal
-3x3 4 agents; only two agents learn to get to goal
-
-5x5 4 agents; only two agents learn to get to goal

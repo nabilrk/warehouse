@@ -54,7 +54,7 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, fps=args.fps, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
     num_actions = env.num_actions
@@ -77,14 +77,14 @@ def train():
     # TRY NOT TO MODIFY: start the game
     global_step = 0
     start_time = time.time()
-    next_obs, _, _ = env.reset()
+    next_obs, _, _, _ = env.reset()
     next_obs = torch.Tensor(next_obs).to(device)
     next_done = 0
     num_updates = args.total_timesteps // args.batch_size
     total_reward = 0
 
     for update in range(1, num_updates + 1):
-        next_obs, _, _ = env.reset()
+        next_obs, _, _, _ = env.reset()
         next_obs = torch.Tensor(next_obs).to(device)
         next_done = 0
         # Annealing the rate if instructed to do so.
@@ -110,7 +110,7 @@ def train():
             logprobs[step] = logprob
 
             # TRY NOT TO MODIFY: execute the game and log data.
-            next_obs, reward, done = env.step(action.tolist())
+            next_obs, reward, done, _ = env.step(action.tolist())
             total_reward += sum(reward)
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
@@ -123,7 +123,7 @@ def train():
             writer.add_scalar(f"charts/episodic_return", total_reward, global_step)
                 # writer.add_scalar(f"charts/episodic_length-player{player_idx}", item["episode"]["l"], global_step)
             if all(done):
-                next_obs, _, done = env.reset()
+                next_obs, _, done, _ = env.reset()
                 next_obs = torch.Tensor(next_obs).to(device)
                 next_done = 0
                 total_reward = 0
@@ -235,32 +235,29 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, fps=args.fps, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
     ann = torch.load("ann.pth")
     ann.eval()
-    num_episodes = 1
     episodic_reward = []
-    max_episode_length = 25
     with torch.no_grad():
-        for episode in range(num_episodes):
+        for episode in range(args.num_episodes):
             i, episodic_return = 0, 0.0
             terminal, truncate = False, False
-            obs, _, _ = env.reset()
+            obs, _, _, _ = env.reset()
             env.render()
             obs = torch.tensor(obs).to(device)
-            # terms = [False] * env.num_agents
             while not (terminal or truncate):
                 actions, _, _, _ = ann.get_action_and_value(obs)
-                obs, rewards, terms = env.step(actions.tolist())
+                obs, rewards, terms, truncs = env.step(actions.tolist())
                 print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}")
                 obs = torch.tensor(obs).to(device)
                 env.render()
                 i += 1
                 episodic_return += sum(rewards)
-                episodic_reward.append(episodic_return)
-                terminal, truncate = all(terms), i == max_episode_length
-            print(f"episode {episode} episodic_return={episodic_return}")
+                terminal, truncate = all(terms), all(truncs)
+            episodic_reward.append(episodic_return)
+            print(f"episode {episode+1} return per agent={episodic_return/args.num_agents}")
 
-
-    average_reward = sum(episodic_reward)/num_episodes
-    print(f"Average reward for {num_episodes} is {average_reward:.0%}")
+        # print(episodic_reward)
+        average_reward = sum(episodic_reward)/(args.num_episodes*env.num_agents)
+        print(f"Average reward for {args.num_episodes} is {average_reward:.0%}")

@@ -7,12 +7,13 @@ import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self,num_agents=2,width=3,height=3,fps=4, seed=None):
+    def __init__(self,num_agents=2,width=3,height=3,max_cycle=100,fps=4, seed=None):
         self.agents = []
         self.width, self.height = width, height
+        self.max_cycle = max_cycle
         self.render_mode = 'human'
         self.state_space_size = 4
-        self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "lift", 5: "stay"}
+        self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "stay"}
         self.num_actions = len(self.get_action_space())
         self.grid = Grid(width, height)
         self.num_episodes = 0
@@ -49,24 +50,33 @@ class Warehouse(ParallelEnv):
             actions.append(action)
         return actions
     
+    def optimal(self):
+        actions = []
+        for agent in self.agents[:]:
+            action = agent.optimal()
+            actions.append(action)
+        return actions
+    
     def step(self, actions):
-        observations, rewards, dones = [], [], []
+        observations, rewards, terminations, truncations = [], [], [], []
         for agent, action in zip(self.agents, actions):
-            observation, reward, done = agent.step(action)
+            observation, reward, termination, truncation = agent.step(action)
             observations.append(observation)
             rewards.append(reward)
-            dones.append(done)
-        return observations, rewards, dones
+            terminations.append(termination)
+            truncations.append(truncation)
+        return observations, rewards, terminations, truncations
     
     def reset(self):
-        observations, rewards, dones = [], [], []
+        observations, rewards, terminations, truncations = [], [], [], []
         for agent in self.agents[:]:
-            observation, reward, done = agent.reset()
+            observation, reward, termination, truncation = agent.reset()
             observations.append(observation)
             rewards.append(reward)
-            dones.append(done)
+            terminations.append(termination)
+            truncations.append(truncation)
         self.num_episodes += 1
-        return observations, rewards, dones
+        return observations, rewards, terminations, truncations
 
     def render(self, mode='human'):
         if self.render_mode == 'human':
