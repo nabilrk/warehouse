@@ -11,6 +11,8 @@ class Agent:
         self.pos = self.start_pos
         self.collision = False
         self.statistics = [0]*self.model.get_num_actions()
+        self.episodic_length = 0
+        self.episodic_return = 0.0
         self.goal_reached = False
         self.moved = False
         self.timestep = 0
@@ -72,8 +74,15 @@ class Agent:
         self.collision = False
         self.timestep += 1
         self.statistics[action] += 1
+        self.episodic_length += 1
+        self.episodic_return += reward
         self.move(action)
-        return self.get_observation(), self.get_reward(), self.get_status(), self.timestep >= self.model.max_cycle
+        observation = self.get_observation()
+        reward = self.get_reward()
+        status = self.get_status()
+        term = self.timestep >= self.model.max_cycle
+        info = self.get_info()
+        return observation, reward, status, term, info
 
     def get_reward(self):
         if self.terminal() and not self.goal_reached:
@@ -95,19 +104,25 @@ class Agent:
     def get_status(self):
         return self.pos == self.model.goal.pos
     
+    def get_info(self):
+        return self.episodic_length, self.episodic_return
+    
     def reset(self):
         self.timestep = 0
         self.moved = False
         self.goal_reached = False
         new_pos = self.start_pos
         self.model.grid.move(self, new_pos)
-        return self.get_observation(), 0.0, False, False
+        self.episodic_length = 0
+        self.episodic_return = 0.0
+        return self.get_observation(), 0.0, False, False, self.get_info()
     
     def __str__(self):
         output = f"{self.agenttype} {self.unique_id}"
         return output
     
     def get_statistics(self):
+        # return {"actions":self.statistics,"episodic_length":self.episodic_length,"episodic_return":self.episodic_return}
         return self.statistics
     
     def terminal(self):

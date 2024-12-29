@@ -121,7 +121,7 @@ class Warehouse(ParallelEnv):
         return self.num_agents
 
     def get_statistics(self):
-        statistics = [agent.get_statistics() for agent in self.agents] 
+        statistics = [agent.get_statistics() for agent in self.agents]
         return statistics
 
     def get_action_labels(self, action_list):

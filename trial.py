@@ -2,28 +2,23 @@ from env.warehouse import Warehouse
 from arguments import parse_args
 
 def main():
-    print("evaluation...")
+    print("trial...")
     args = parse_args()
-    # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, fps=args.fps, seed=args.seed)
-    num_episodes = 1
-    episodic_reward = []
-    max_episode_length = 25
-    for episode in range(num_episodes):
-        i, episodic_return = 0, 0.0
-        terminal, truncate = False, False
+    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=25, fps=args.fps, seed=args.seed)
+    num_episodes = 10
+    rewards = []
+    for episode in range(args.num_episodes):
         obs, _, _ = env.reset()
         env.render()
-        # while not (terminal or truncate):
-        for i in range(10):
+        terminal, truncate = False, False
+        while not (terminal or truncate):
+        # for i in range(10):
             actions = env.optimal()
-            obs, rewards, terms = env.step(actions)
+            obs, reward, term, trunc = env.step(actions)
             print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}")
             env.render()
-            i += 1
-            episodic_return += sum(rewards)
-            episodic_reward.append(episodic_return)
-            terminal, truncate = all(terms), i == max_episode_length
+            rewards.append(sum(reward))
+            terminal, truncate = all(term), all(trunc)
         print(f"episode {episode} episodic_return={episodic_return}")
 
 
