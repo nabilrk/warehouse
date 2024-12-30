@@ -4,26 +4,25 @@ from arguments import parse_args
 def main():
     print("trial...")
     args = parse_args()
+    total_episodic_return = 0.0
     env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=25, fps=args.fps, seed=args.seed)
-    num_episodes = 10
-    rewards = []
     for episode in range(args.num_episodes):
-        obs, _, _ = env.reset()
+        print(f"episode {episode}")
+        obs, _, _, _, _ = env.reset()
         env.render()
         terminal, truncate = False, False
         while not (terminal or truncate):
         # for i in range(10):
-            actions = env.optimal()
-            obs, reward, term, trunc = env.step(actions)
-            print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}")
+            action = env.optimal()
+            obs, reward, term, trunc, info = env.step(action)
+            print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={info}")
             env.render()
-            rewards.append(sum(reward))
             terminal, truncate = all(term), all(trunc)
-        print(f"episode {episode} episodic_return={episodic_return}")
+        total_episodic_return += sum([r for _,r in info])
 
-
-    average_reward = sum(episodic_reward)/num_episodes
-    print(f"Average reward for {num_episodes} is {average_reward:.0%}")
+   
+    average_reward = total_episodic_return / (args.num_episodes * args.num_agents)
+    print(f"Average reward for {args.num_episodes} episodes is {average_reward:.2%}")
 
 if __name__ == "__main__":
     main()

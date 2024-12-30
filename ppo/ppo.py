@@ -77,16 +77,12 @@ def train():
     # TRY NOT TO MODIFY: start the game
     global_step = 0
     start_time = time.time()
-    next_obs, _, _, _ = env.reset()
+    next_obs, _, done, trunc, _ = env.reset()
     next_obs = torch.Tensor(next_obs).to(device)
     next_done = 0
     num_updates = args.total_timesteps // args.batch_size
-    total_reward = 0
 
     for update in range(1, num_updates + 1):
-        next_obs, _, _, _ = env.reset()
-        next_obs = torch.Tensor(next_obs).to(device)
-        next_done = 0
         # Annealing the rate if instructed to do so.
         if args.anneal_lr:
             frac = 1.0 - (update - 1.0) / num_updates
@@ -94,7 +90,6 @@ def train():
             optimizer.param_groups[0]["lr"] = lrnow
 
         for step in range(0, args.num_steps):
-            # total_reward = 0
             global_step += 1
             obs[step] = next_obs
             dones[step] = next_done
@@ -102,31 +97,25 @@ def train():
             # ALGO LOGIC: action logic
             with torch.no_grad():
                 action, logprob, _, value = agent.get_action_and_value(next_obs)
-                # print(values[step].shape, value.shape)
                 values[step] = value.flatten()
             
-            # print(actions[step], action)
             actions[step] = action
             logprobs[step] = logprob
 
             # TRY NOT TO MODIFY: execute the game and log data.
-            next_obs, reward, done, _ = env.step(action.tolist())
-            total_reward += sum(reward)
+            if all(done) or all(trunc):
+                next_obs, reward, done, trunc, info = env.reset()
+            else:
+                next_obs, reward, done, trunc, info = env.step(action.tolist())
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
-            # info = []
-            # for idx, item in enumerate(info):
-            #     player_idx = idx % 2
-            #     if "episode" in item.keys():
-            if global_step % 100 == 0:
-                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, action {action.tolist()}, episodic_return={total_reward}")
-            writer.add_scalar(f"charts/episodic_return", total_reward, global_step)
-                # writer.add_scalar(f"charts/episodic_length-player{player_idx}", item["episode"]["l"], global_step)
-            if all(done):
-                next_obs, _, done, _ = env.reset()
-                next_obs = torch.Tensor(next_obs).to(device)
-                next_done = 0
-                total_reward = 0
+            for idx, item in enumerate(info):
+                player_idx = idx
+                if all(done) or all(trunc):
+                    print(f"global_step={global_step}, {player_idx}-episodic_return={item[1]}")
+                    writer.add_scalar(f"charts/episodic_return-player{player_idx}", item[1], global_step)
+                    writer.add_scalar(f"charts/episodic_length-player{player_idx}", item[0], global_step)
+
 
         # bootstrap value if not done
         with torch.no_grad():
@@ -146,8 +135,6 @@ def train():
 
         # flatten the batch
         b_obs = obs.reshape((-1, observation_size))
-        # print(obs.shape)
-        # print(b_obs.shape)
         b_logprobs = logprobs.reshape(-1)
         b_actions = actions.reshape(-1)
         b_advantages = advantages.reshape(-1)
@@ -227,7 +214,7 @@ def train():
         writer.add_scalar("charts/SPS", int(global_step / (time.time() - start_time)), global_step)
         torch.save(agent, "ann.pth")
 
-    # env.close()
+    env.close()
     writer.close()
 
 def test():
@@ -235,29 +222,24 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height,max_cycle=args.max_cycle,fps=args.fps, seed=args.seed)
     ann = torch.load("ann.pth")
     ann.eval()
-    episodic_reward = []
+    total_episodic_return = 0.0
     with torch.no_grad():
         for episode in range(args.num_episodes):
-            i, episodic_return = 0, 0.0
+            print(f"episode {episode}")
             terminal, truncate = False, False
-            obs, _, _, _ = env.reset()
+            obs, _, _, _, _ = env.reset()
             env.render()
             obs = torch.tensor(obs).to(device)
             while not (terminal or truncate):
                 actions, _, _, _ = ann.get_action_and_value(obs)
-                obs, rewards, terms, truncs = env.step(actions.tolist())
-                print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}")
+                obs, rewards, terms, truncs, infos = env.step(actions.tolist())
+                print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}, truncs={truncs}, info={infos}")
                 obs = torch.tensor(obs).to(device)
                 env.render()
-                i += 1
-                episodic_return += sum(rewards)
                 terminal, truncate = all(terms), all(truncs)
-            episodic_reward.append(episodic_return)
-            print(f"episode {episode+1} return per agent={episodic_return/args.num_agents}")
-
-        # print(episodic_reward)
-        average_reward = sum(episodic_reward)/(args.num_episodes*env.num_agents)
+            total_episodic_return += sum([r for _,r in infos])
+        average_reward = total_episodic_return/(args.num_episodes*env.num_agents)
         print(f"Average reward for {args.num_episodes} is {average_reward:.0%}")

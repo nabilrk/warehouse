@@ -74,12 +74,12 @@ class Agent:
         self.collision = False
         self.timestep += 1
         self.statistics[action] += 1
-        self.episodic_length += 1
-        self.episodic_return += reward
         self.move(action)
         observation = self.get_observation()
         reward = self.get_reward()
         status = self.get_status()
+        self.episodic_length += 1
+        self.episodic_return += reward
         term = self.timestep >= self.model.max_cycle
         info = self.get_info()
         return observation, reward, status, term, info
@@ -89,9 +89,9 @@ class Agent:
             reward = 1.0
             self.goal_reached = True
         elif self.collision:
-            reward = -0.05
+            reward = -0.25
         elif self.moved:
-            reward = -0.01
+            reward = -0.125
         else:
             reward = 0.0
         return reward

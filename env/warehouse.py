@@ -58,25 +58,27 @@ class Warehouse(ParallelEnv):
         return actions
     
     def step(self, actions):
-        observations, rewards, terminations, truncations = [], [], [], []
+        observations, rewards, terminations, truncations, infos = [], [], [], [], []
         for agent, action in zip(self.agents, actions):
-            observation, reward, termination, truncation = agent.step(action)
+            observation, reward, termination, truncation, info = agent.step(action)
             observations.append(observation)
             rewards.append(reward)
             terminations.append(termination)
             truncations.append(truncation)
-        return observations, rewards, terminations, truncations
+            infos.append(info)
+        return observations, rewards, terminations, truncations, infos
     
     def reset(self):
-        observations, rewards, terminations, truncations = [], [], [], []
+        observations, rewards, terminations, truncations, infos = [], [], [], [], []
         for agent in self.agents[:]:
-            observation, reward, termination, truncation = agent.reset()
+            observation, reward, termination, truncation, info = agent.reset()
             observations.append(observation)
             rewards.append(reward)
             terminations.append(termination)
             truncations.append(truncation)
+            infos.append(info)
         self.num_episodes += 1
-        return observations, rewards, terminations, truncations
+        return observations, rewards, terminations, truncations, infos
 
     def render(self, mode='human'):
         if self.render_mode == 'human':
@@ -123,6 +125,10 @@ class Warehouse(ParallelEnv):
     def get_statistics(self):
         statistics = [agent.get_statistics() for agent in self.agents]
         return statistics
+    
+    def get_episode_stats(self):
+        episode_stats = [agent.get_episode_stats() for agent in self.agents]
+        return episode_stats
 
     def get_action_labels(self, action_list):
         return [self.action_label[action] for action in action_list]
@@ -142,3 +148,9 @@ class Warehouse(ParallelEnv):
     
     def terminal(self):
         return all([agent.terminal() for agent in self.agents])
+    
+    def close(self):
+        pygame.quit()
+        self.window = None
+        self.clock = None
+        

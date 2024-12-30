@@ -1,0 +1,61 @@
+trial...
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 0, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 1, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 2, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 3, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 4, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 5, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 6, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 7, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 8, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
+actions=[3, 3], obs=[[1.0, 0.0, 3.0, 2.0], [3.0, 0.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(1, -0.01), (1, -0.01)]
+actions=[3, 1], obs=[[2.0, 0.0, 3.0, 2.0], [3.0, 1.0, 3.0, 2.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=[(2, -0.02), (2, -0.02)]
+actions=[3, 1], obs=[[3.0, 0.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 1.0], terms=[False, True], truncs=[False, False], info=[(3, -0.03), (3, 0.98)]
+actions=[1, 4], obs=[[3.0, 1.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[-0.01, 0.0], terms=[False, True], truncs=[False, False], info=[(4, -0.04), (4, 0.98)]
+actions=[1, 4], obs=[[3.0, 2.0, 3.0, 2.0], [3.0, 2.0, 3.0, 2.0]], rewards=[1.0, 0.0], terms=[True, True], truncs=[False, False], info=[(5, 0.96), (5, 0.98)]
+episode 9, episodic_length=(5, 0.96) episodic_return=(5, 0.98)
