@@ -89,6 +89,18 @@ class Agent:
             reward = 1.0
             self.goal_reached = True
         elif self.collision:
+            reward = -0.1
+        elif self.moved:
+            reward = -0.05
+        else:
+            reward = 0.0
+        return reward
+
+    def get_reward2(self):
+        if self.terminal() and not self.goal_reached:
+            reward = 1.0
+            self.goal_reached = True
+        elif self.collision:
             reward = -0.25
         elif self.moved:
             reward = -0.125
