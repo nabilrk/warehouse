@@ -2,9 +2,7 @@ class Target:
     def __init__(self, unique_id, model):
         self.unique_id = unique_id
         self.model = model
-        self.agenttype = "Target"
         self.color = "lime"
-        self.reward = 10
-        self.layer = 0
         self.radius = 0.75
-        self.pos = None
+        self.pos = self.model.width-1, self.model.height-1
+        self.model.grid.place(self, self.pos)

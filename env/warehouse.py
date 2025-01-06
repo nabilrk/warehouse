@@ -7,10 +7,12 @@ import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self,num_agents=2,width=3,height=3,max_cycle=100,fps=4, seed=None):
+    def __init__(self,num_agents=2,width=3,height=3,max_cycle=100,fps=4, pos_mode=0, seed=None):
         self.agents = []
         self.width, self.height = width, height
         self.max_cycle = max_cycle
+        self.fps = fps
+        self.pos_mode = pos_mode
         self.render_mode = 'human'
         self.state_space_size = 4
         self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "stay"}
@@ -20,21 +22,12 @@ class Warehouse(ParallelEnv):
         self.metadata["render_fps"] = fps
         self.seed = seed
         # place goals
-        ga = Target(0, self)
-        # x,y = (self.width//2, self.height//2)
-        x,y = self.width-1, self.height-1
-        self.grid.place(ga, (x, y))
-        ga.pos = (x, y)
-        self.goal = ga
+        self.goal = Target(0, self)
 
         # place agents
         random.seed(seed)
         for i in range(num_agents):
-            ba = Agent(i,self)
-            ba.start_pos = self.get_random_cell()
-            # ba.start_pos = (0,0) if i%2 == 0 else (self.height-1,0)
-            self.agents.append(ba)
-            self.grid.place(ba,ba.start_pos)
+            self.agents.append(Agent(i,self))
         self.possible_agents = self.agents[:]
 
     def get_random_cell(self):
@@ -69,6 +62,7 @@ class Warehouse(ParallelEnv):
         return observations, rewards, terminations, truncations, infos
     
     def reset(self):
+        if self.pos_mode == 0: random.seed(self.seed)
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
         for agent in self.agents[:]:
             observation, reward, termination, truncation, info = agent.reset()

@@ -7,8 +7,7 @@ class Agent:
         self.model = model
         self.color = "blue"
         self.radius = 0.5
-        self.start_pos = None
-        self.pos = self.start_pos
+        self.model.grid.place(self, self.model.get_random_cell())
         self.collision = False
         self.statistics = [0]*self.model.get_num_actions()
         self.episodic_length = 0
@@ -123,8 +122,7 @@ class Agent:
         self.timestep = 0
         self.moved = False
         self.goal_reached = False
-        new_pos = self.start_pos
-        self.model.grid.move(self, new_pos)
+        self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
         return self.get_observation(), 0.0, False, False, self.get_info()
