@@ -9,7 +9,7 @@ def parse_args():
     parser.add_argument("--train", action = 'store_true', help='run the ppo training alogirthm')
     parser.add_argument("--test", action = 'store_true', help='run the ppo test algorithm')
     parser.add_argument("--num_agents", type=int, default=2, help="number of agents")
-    parser.add_argument("--num_objects", type=int, default=1, help="number of boxes")
+    parser.add_argument("--num_boxes", type=int, default=1, help="number of boxes")
     parser.add_argument("--width", type=int, default=4, help="horizontal size of the 2D grid")
     parser.add_argument("--height", type=int, default=3, help="vertical size of the 2D grid")
     parser.add_argument("--max_cycle", type=int, default=100, help="maximum number of cycles per episode")

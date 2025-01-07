@@ -2,21 +2,24 @@ from pettingzoo import ParallelEnv
 from env.grid import Grid
 import pygame
 from env.agent import Agent
+from env.box import Box
 from env.target import Target
 import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self,num_agents=2,width=3,height=3,max_cycle=100,fps=4, pos_mode=0, seed=None):
-        self.agents = []
+    def __init__(self, num_agents=2, num_boxes=1, width=3, height=3, min_helpers=2, max_cycle=100, fps=4, pos_mode=0, seed=None):
+        self.num_boxes = num_boxes
         self.width, self.height = width, height
+        self.min_helpers = min_helpers
         self.max_cycle = max_cycle
         self.fps = fps
         self.pos_mode = pos_mode
         self.render_mode = 'human'
-        self.state_space_size = 4
-        self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "stay"}
-        self.num_actions = len(self.get_action_space())
+        self.state_space_size = 4 + 2 * num_boxes
+        self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "stay", 5: "lift"}
+        self.motion =       {0: (0,-1), 1: (0,1),  2: (-1,0), 3: (1,0),   4: (0,0),  5: (0,0)}
+        self.num_actions = len(self.action_label)
         self.grid = Grid(width, height)
         self.num_episodes = 0
         self.metadata["render_fps"] = fps
@@ -26,9 +29,10 @@ class Warehouse(ParallelEnv):
 
         # place agents
         random.seed(seed)
-        for i in range(num_agents):
-            self.agents.append(Agent(i,self))
+        self.agents = [Agent(i,self) for i in range(num_agents)]
         self.possible_agents = self.agents[:]
+        self.boxes = [Box(i,self) for i in range(num_boxes)]
+        self.possible_boxes = self.boxes[:]
 
     def get_random_cell(self):
         x,y = random.randrange(self.width), random.randrange(self.height)
@@ -98,6 +102,11 @@ class Warehouse(ParallelEnv):
             agent_x, agent_y = agent.pos
             pygame.draw.circle(canvas, agent.color, (agent_x * window_size_factor + window_size_factor // 2, agent_y * window_size_factor + window_size_factor // 2), min(window_size_factor, window_size_factor) // 3)
  
+      # draw box as small brown rectangle
+        for box in self.boxes:
+            box_x, box_y = box.pos
+            pygame.draw.rect(canvas, box.color, pygame.Rect(box_x * window_size_factor + window_size_factor//4, box_y * window_size_factor+ window_size_factor//4, window_size_factor//2, window_size_factor//2))
+
         # add some grid lines
         for i in range(1, self.width+1):
             pygame.draw.line(canvas, (0, 0, 0), (0, i * window_size_factor), (window_width, i * window_size_factor))
@@ -141,7 +150,7 @@ class Warehouse(ParallelEnv):
         return len(self.get_action_space())
     
     def terminal(self):
-        return all([agent.terminal() for agent in self.agents])
+        return all([box.terminal() for box in self.boxes])
     
     def close(self):
         pygame.quit()
