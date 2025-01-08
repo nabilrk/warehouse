@@ -23,18 +23,21 @@ class Box:
     def step(self, action):
         self.action_count[action] += 1
         max_action_count = max(self.action_count)
-        if max_action_count == self.model.min_helpers:
+        if max_action_count >= self.model.min_helpers:
             action = self.action_count.index(max_action_count)
             if action == 5 and not self.lifted:
                 self.lifted = True
                 self.color = "tan"
             elif self.lifted:
+                print("box moving...")
                 self.move(action)
         elif max_action_count == 0:
             pass
         else:
             self.lifted = False
             self.color = "chocolate"
+
+    def reset_action_count(self):
         self.action_count = [0] * self.model.num_actions
 
     def get_new_position(self, action):

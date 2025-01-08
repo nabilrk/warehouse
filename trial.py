@@ -5,7 +5,8 @@ def main():
     print("trial...")
     args = parse_args()
     total_episodic_return = 0.0
-    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=25, fps=args.fps, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
+    env.reset()
     for episode in range(args.num_episodes):
         print(f"episode {episode}")
         obs, _, _, _, _ = env.reset()
@@ -14,11 +15,11 @@ def main():
         while not (terminal or truncate):
         # for i in range(10):
             action = env.optimal()
-            obs, reward, term, trunc, info = env.step(action)
-            print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={info}")
+            obs, reward, term, trunc, infos = env.step(action)
+            print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={infos}")
             env.render()
             terminal, truncate = all(term), all(trunc)
-        total_episodic_return += sum([r for _,r in info])
+        total_episodic_return += sum([info["episodic_return"] for info in infos])
 
    
     average_reward = total_episodic_return / (args.num_episodes * args.num_agents)

@@ -19,23 +19,33 @@ class Agent:
         action = random.choice(self.model.get_action_space())
         return action
     
-    # to do add lift logic
+    # when agent is away from the box get to the box
+    # when agent is at the box and box is not lifted, lift the box
     def optimal(self):
         x,y = self.pos
+        bx, by = self.model.boxes[0].pos
         gx,gy = self.model.goal.pos
         box = self.get_box_at_pos(self.pos)
-        if x < gx:
+        if x < bx:
             return 3
-        elif x > gx:
+        elif x > bx:
             return 2
-        elif y < gy:
+        elif y < by:
             return 1
-        elif y > gy:
+        elif y > by:
             return 0
-        elif box is not None and not box.lifted:
-            return 5
-        else:
-            return 4
+        elif box is not None:
+            if not box.lifted:
+                return 5
+            elif x < gx:
+                return 3
+            elif x > gx:
+                return 2
+            elif y < gy:
+                return 1
+            elif y > gy:
+                return 0
+        return 4
     
     def get_new_position(self, action):
         x,y = self.pos
@@ -84,9 +94,7 @@ class Agent:
 
     def get_observation(self):
         box_pos = tuple(item for box in self.model.boxes for item in box.pos)
-        print(box_pos)
         observation = self.pos + box_pos + self.model.goal.pos
-        print(f"observation={observation}")
         assert(len(observation) == self.model.state_space_size)
         return [float(obs) for obs in observation]
 
@@ -94,7 +102,7 @@ class Agent:
         return self.model.terminal()
     
     def get_info(self):
-        return self.episodic_length, self.episodic_return, self.statistics
+        return {"episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.action_count,self.box.lifted) if self.box is not None else None}
     
     def reset(self):
         self.timestep = 0
