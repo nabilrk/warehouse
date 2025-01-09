@@ -22,25 +22,29 @@ class Box:
 
     def step(self, action):
         self.action_count[action] += 1
+
+    def advance(self):
         max_action_count = max(self.action_count)
-        if max_action_count >= self.model.min_helpers:
+        if max_action_count == self.model.min_helpers:
             action = self.action_count.index(max_action_count)
             if action == 5 and not self.lifted:
                 self.lifted = True
                 self.color = "tan"
             elif self.lifted:
-                print("box moving...")
+                # print("box moving...")
                 self.move(action)
         elif max_action_count == 0:
             pass
         else:
             self.lifted = False
             self.color = "chocolate"
+        self.reset_action_count()
 
     def reset_action_count(self):
         self.action_count = [0] * self.model.num_actions
 
     def get_new_position(self, action):
+        # print(f"action: {action}")
         x,y = self.pos
         new_pos = self.pos
         dx,dy = self.model.motion[action]
@@ -50,9 +54,14 @@ class Box:
         return new_pos
 
     def move(self, action):
+        # print("box moving...")
+        # print(f"box pos: {self.pos}")
+        # print(f"lifted: {self.lifted}")
         new_position = self.get_new_position(action)
+        # print(new_position)
         if not self.terminal():
             self.model.grid.move(self, new_position)
+            # print(f"box moved to {self.pos}")
 
     def terminal(self):
         return self.pos == self.model.goal.pos

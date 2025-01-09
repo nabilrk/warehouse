@@ -57,7 +57,11 @@ class Warehouse(ParallelEnv):
     def step(self, actions):
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
         for agent, action in zip(self.agents, actions):
-            observation, reward, termination, truncation, info = agent.step(action)
+            agent.step(action)
+        for box in self.boxes:
+            box.advance()
+        for agent, action in zip(self.agents, actions):
+            observation, reward, termination, truncation, info = agent.advance()
             observations.append(observation)
             rewards.append(reward)
             terminations.append(termination)

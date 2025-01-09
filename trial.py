@@ -16,7 +16,7 @@ def main():
         # for i in range(10):
             action = env.optimal()
             obs, reward, term, trunc, infos = env.step(action)
-            print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={infos}")
+            print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[info["box"] for info in infos]}")
             env.render()
             terminal, truncate = all(term), all(trunc)
         total_episodic_return += sum([info["episodic_return"] for info in infos])

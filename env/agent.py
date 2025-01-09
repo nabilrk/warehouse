@@ -72,6 +72,8 @@ class Agent:
         if self.box is not None:
             self.box.step(action)
         self.move(action)
+    
+    def advance(self):
         observation = self.get_observation()
         reward = self.get_reward()
         status = self.get_status()
@@ -102,7 +104,7 @@ class Agent:
         return self.model.terminal()
     
     def get_info(self):
-        return {"episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.action_count,self.box.lifted) if self.box is not None else None}
+        return {"episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
     
     def reset(self):
         self.timestep = 0
