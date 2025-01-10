@@ -14,11 +14,7 @@ class Box:
         self.moved = False
         self.lifted = False
         self.color = "chocolate"
-        if self.model.pos_mode == 0 or self.model.pos_mode == 1:
-            new_pos = self.start_pos
-        else:
-            new_pos = self.model.get_random_cell()
-        self.model.grid.move(self, new_pos)
+        self.model.grid.move(self, self.model.get_random_cell())
 
     def step(self, action):
         self.action_count[action] += 1

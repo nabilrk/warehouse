@@ -14,6 +14,7 @@ class Agent:
         self.episodic_return = 0.0
         self.timestep = 0
         self.box = None
+        self.found = False
 
     def sample(self):
         action = random.choice(self.model.get_action_space())
@@ -21,11 +22,37 @@ class Agent:
     
     # when agent is away from the box get to the box
     # when agent is at the box and box is not lifted, lift the box
+    def suboptimal(self):
+        x,y = self.pos
+        bx, by = self.model.boxes[0].pos
+        gx,gy = self.model.goal.pos
+        box = self.get_box_at_pos()
+        if x < bx:
+            return 3
+        elif x > bx:
+            return 2
+        elif y < by:
+            return 1
+        elif y > by:
+            return 0
+        elif box is not None:
+            if not box.lifted:
+                return 5
+            elif x < gx:
+                return self.sample()
+            elif x > gx:
+                return self.sample()
+            elif y < gy:
+                return self.sample()
+            elif y > gy:
+                return self.sample()
+        return 4
+    
     def optimal(self):
         x,y = self.pos
         bx, by = self.model.boxes[0].pos
         gx,gy = self.model.goal.pos
-        box = self.get_box_at_pos(self.pos)
+        box = self.get_box_at_pos()
         if x < bx:
             return 3
         elif x > bx:
@@ -68,9 +95,10 @@ class Agent:
         self.collision = False
         self.timestep += 1
         self.statistics[action] += 1
-        self.box = self.get_box_at_pos(self.pos)
+        self.box = self.get_box_at_pos()
         if self.box is not None:
             self.box.step(action)
+            self.found = True
         self.move(action)
     
     def advance(self):
@@ -86,12 +114,14 @@ class Agent:
     def get_reward(self):
         if self.model.terminal():
             reward = 1.0
+        elif self.get_box_at_pos() is not None and not self.found:
+            reward = 0.5
         elif self.collision:
             reward = -0.1
         elif self.moved:
             reward = -0.05
         else:
-            reward = 0.0
+            reward = -0.01
         return reward
 
     def get_observation(self):
@@ -101,20 +131,21 @@ class Agent:
         return [float(obs) for obs in observation]
 
     def get_status(self):
-        return self.model.terminal()
+        return self.model.terminal() or (self.found and self.box is None)
     
     def get_info(self):
-        return {"episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
+        return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
     
     def reset(self):
         self.timestep = 0
         self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
+        self.found = False
         return self.get_observation(), 0.0, False, False, self.get_info()
     
-    def get_box_at_pos(self, pos):
+    def get_box_at_pos(self):
         for box in self.model.boxes:
-            if box.pos == pos:
+            if box.pos == self.pos:
                 return box
         return None

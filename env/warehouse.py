@@ -54,6 +54,13 @@ class Warehouse(ParallelEnv):
             actions.append(action)
         return actions
     
+    def suboptimal(self):
+        actions = []
+        for agent in self.agents[:]:
+            action = agent.suboptimal()
+            actions.append(action)
+        return actions
+    
     def step(self, actions):
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
         for agent, action in zip(self.agents, actions):
@@ -72,6 +79,8 @@ class Warehouse(ParallelEnv):
     def reset(self):
         if self.pos_mode == 0: random.seed(self.seed)
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
+        for box in self.boxes:
+            box.reset()
         for agent in self.agents[:]:
             observation, reward, termination, truncation, info = agent.reset()
             observations.append(observation)

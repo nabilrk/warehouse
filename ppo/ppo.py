@@ -111,10 +111,10 @@ def train():
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             for idx, item in enumerate(info):
                 player_idx = idx
-                if all(done) or all(trunc):
-                    print(f"global_step={global_step}, {player_idx}-episodic_return={item[1]}")
-                    writer.add_scalar(f"charts/episodic_return-player{player_idx}", item[1], global_step)
-                    writer.add_scalar(f"charts/episodic_length-player{player_idx}", item[0], global_step)
+                if any(done) or any(trunc):
+                    print(f"global_step={global_step}, {player_idx}-episodic_return={item["episodic_return"]}")
+                    writer.add_scalar(f"charts/episodic_return-player{player_idx}", item["episodic_return"], global_step)
+                    writer.add_scalar(f"charts/episodic_length-player{player_idx}", item["episodic_length"], global_step)
 
 
         # bootstrap value if not done
@@ -240,6 +240,6 @@ def test():
                 obs = torch.tensor(obs).to(device)
                 env.render()
                 terminal, truncate = all(terms), all(truncs)
-            total_episodic_return += sum([r for _,r in infos])
+            total_episodic_return += sum([info["episodic_return"] for info in infos])
         average_reward = total_episodic_return/(args.num_episodes*env.num_agents)
         print(f"Average reward for {args.num_episodes} is {average_reward:.0%}")
