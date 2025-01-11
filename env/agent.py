@@ -111,7 +111,7 @@ class Agent:
         info = self.get_info()
         return observation, reward, status, term, info
 
-    def get_reward(self):
+    def _get_reward_(self):
         if self.model.terminal():
             reward = 1.0
         elif self.get_box_at_pos() is not None and not self.found:
@@ -120,6 +120,19 @@ class Agent:
             reward = -0.1
         elif self.moved:
             reward = -0.05
+        else:
+            reward = -0.01
+        return reward
+    
+    def get_reward(self):
+        if self.model.terminal():
+            reward = 1.0
+        # elif self.get_box_at_pos() is not None and not self.found:
+        #     reward = 0.5
+        elif self.collision:
+            reward = -0.05
+        elif self.moved:
+            reward = -0.01
         else:
             reward = -0.01
         return reward
