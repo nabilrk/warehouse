@@ -12,6 +12,7 @@ class Agent:
         self.statistics = [0]*self.model.num_actions
         self.episodic_length = 0
         self.episodic_return = 0.0
+        self.goal_reached = False
         self.timestep = 0
         self.box = None
         self.found = False
@@ -74,6 +75,20 @@ class Agent:
                 return 0
         return 4
     
+    def optimal_nobox(self):
+        x,y = self.pos
+        gx,gy = self.model.goal.pos
+        if x < gx:
+            return 3
+        elif x > gx:
+            return 2
+        elif y < gy:
+            return 1
+        elif y > gy:
+            return 0
+        else:
+            return 4
+    
     def get_new_position(self, action):
         x,y = self.pos
         dx,dy = self.model.motion[action]
@@ -103,7 +118,7 @@ class Agent:
     
     def advance(self):
         observation = self.get_observation()
-        reward = self.get_reward()
+        reward = self.get_reward_no_box() if self.model.num_boxes == 0 else self.get_reward()
         status = self.get_status()
         self.episodic_length += 1
         self.episodic_return += reward
@@ -136,6 +151,18 @@ class Agent:
         else:
             reward = -0.01
         return reward
+    
+    def get_reward_no_box(self):
+        if self.pos == self.model.goal.pos and not self.goal_reached:
+            reward = 1.0
+            self.goal_reached = True
+        elif self.collision:
+            reward = -0.05
+        elif self.moved:
+            reward = -0.01
+        else:
+            reward = -0.01
+        return reward
 
     def get_observation(self):
         box_pos = tuple(item for box in self.model.boxes for item in box.pos)
@@ -144,7 +171,10 @@ class Agent:
         return [float(obs) for obs in observation]
 
     def get_status(self):
-        return self.model.terminal() or (self.found and self.box is None)
+        if self.model.num_boxes == 0:
+            return self.pos == self.model.goal.pos
+        else:
+            return self.model.terminal() or (self.found and self.box is None)
     
     def get_info(self):
         return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
@@ -155,6 +185,7 @@ class Agent:
         self.episodic_length = 0
         self.episodic_return = 0.0
         self.found = False
+        self.goal_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
     
     def get_box_at_pos(self):

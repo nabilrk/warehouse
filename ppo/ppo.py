@@ -54,7 +54,7 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, pos_mode=args.pos_mode, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, pos_mode=args.pos_mode, seed=args.seed)
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
     num_actions = env.num_actions
@@ -222,7 +222,7 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height,max_cycle=args.max_cycle,fps=args.fps, pos_mode=args.pos_mode, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height,max_cycle=args.max_cycle,fps=args.fps, pos_mode=args.pos_mode, seed=args.seed)
     ann = torch.load("ann.pth")
     ann.eval()
     total_episodic_return = 0.0

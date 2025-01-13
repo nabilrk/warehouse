@@ -50,7 +50,10 @@ class Warehouse(ParallelEnv):
     def optimal(self):
         actions = []
         for agent in self.agents[:]:
-            action = agent.optimal()
+            if self.num_boxes == 0:
+                action = agent.optimal_nobox()
+            else:
+                action = agent.optimal()
             actions.append(action)
         return actions
     

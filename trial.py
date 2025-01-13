@@ -12,12 +12,12 @@ def main():
         env.render()
         terminal, truncate = False, False
         while not (terminal or truncate):
-            action = env.suboptimal()
+            action = env.optimal()
             # action = env.sample()
             obs, reward, term, trunc, infos = env.step(action)
             print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'{info["pos"]}{info["box"]}' for info in infos]}")
             env.render()
-            terminal, truncate = any(term), any(trunc)
+            terminal, truncate = all(term), all(trunc)
         total_episodic_return += sum([info["episodic_return"] for info in infos])
 
    
