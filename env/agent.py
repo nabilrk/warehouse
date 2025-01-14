@@ -140,10 +140,12 @@ class Agent:
         return reward
     
     def get_reward(self):
-        if self.model.terminal():
-            reward = 1.0
+        # if self.model.terminal():
+        #     reward = 1.0
         # elif self.get_box_at_pos() is not None and not self.found:
         #     reward = 0.5
+        if self.box is not None and self.box.pos == self.model.goal.pos:
+            reward = 1.0
         elif self.collision:
             reward = -0.05
         elif self.moved:
@@ -158,8 +160,8 @@ class Agent:
             self.goal_reached = True
         elif self.collision:
             reward = -0.05
-        elif self.moved:
-            reward = -0.01
+        # elif self.moved:
+        #     reward = -0.01
         else:
             reward = -0.01
         return reward
@@ -174,7 +176,7 @@ class Agent:
         if self.model.num_boxes == 0:
             return self.pos == self.model.goal.pos
         else:
-            return self.model.terminal() or (self.found and self.box is None)
+            return self.model.terminal() or (self.found and self.get_box_at_pos() is None)
     
     def get_info(self):
         return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
