@@ -12,7 +12,7 @@ def parse_args():
     parser.add_argument("--num_boxes", type=int, default=1, help="number of boxes")
     parser.add_argument("--width", type=int, default=4, help="horizontal size of the 2D grid")
     parser.add_argument("--height", type=int, default=3, help="vertical size of the 2D grid")
-    parser.add_argument("--max_cycle", type=int, default=100, help="maximum number of cycles per episode")
+    parser.add_argument("--max_cycle", type=int, default=500, help="maximum number of cycles per episode")
     parser.add_argument("--render", action = 'store_true', help='render the environment')
     parser.add_argument("--debug", action = 'store_true', help='render the environment')
     parser.add_argument("--pos_mode", type=int, default=0, help="position mode of the environment")

@@ -1,4 +1,5 @@
 class Grid:
+    
     def __init__(self, width, height):
         self.shape = width, height
         self.space = self.initialize(width, height)
@@ -14,6 +15,8 @@ class Grid:
     
     def place(self, entity, pos):
         x,y = pos
+        # print(pos)
+        # print(self.space)
         self.space[y][x].append(entity)
         entity.pos = pos
 

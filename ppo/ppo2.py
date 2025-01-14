@@ -54,7 +54,7 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
+    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_boxes,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
     num_actions = env.num_actions
@@ -77,14 +77,14 @@ def train():
     # TRY NOT TO MODIFY: start the game
     global_step = 0
     start_time = time.time()
-    next_obs, _, _ = env.reset()
+    next_obs, _, _, _, _ = env.reset()
     next_obs = torch.Tensor(next_obs).to(device)
     next_done = 0
     num_updates = args.total_timesteps // args.batch_size
     total_reward = 0
 
     for update in range(1, num_updates + 1):
-        next_obs, _, _ = env.reset()
+        next_obs, _, _, _, _ = env.reset()
         next_obs = torch.Tensor(next_obs).to(device)
         next_done = 0
         # Annealing the rate if instructed to do so.
@@ -110,7 +110,7 @@ def train():
             logprobs[step] = logprob
 
             # TRY NOT TO MODIFY: execute the game and log data.
-            next_obs, reward, done = env.step(action.tolist())
+            next_obs, reward, done, _, _ = env.step(action.tolist())
             total_reward += sum(reward)
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
@@ -123,7 +123,7 @@ def train():
             writer.add_scalar(f"charts/episodic_return", total_reward, global_step)
                 # writer.add_scalar(f"charts/episodic_length-player{player_idx}", item["episode"]["l"], global_step)
             if any(done):
-                next_obs, _, done = env.reset()
+                next_obs, _, done, _, _ = env.reset()
                 next_obs = torch.Tensor(next_obs).to(device)
                 next_done = 0
                 total_reward = 0
@@ -235,7 +235,7 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_objects,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
+    env = Warehouse(num_agents=args.num_agents,num_objects=args.num_boxes,width=args.width,height=args.height,pos_mode=args.pos_mode,env_mode=args.env_mode,min_helpers=args.min_helpers)
     ann = torch.load("ann.pth")
     ann.eval()
     num_episodes = 10
@@ -243,13 +243,13 @@ def test():
     with torch.no_grad():
         for episode in range(num_episodes):
             episodic_return = 0.0
-            obs, _, _ = env.reset()
+            obs, _, _, _, _ = env.reset()
             env.render()
             obs = torch.tensor(obs).to(device)
             terms = [False] * env.num_agents
             for i in range(25):
                 actions, logprobs, _, values = ann.get_action_and_value(obs)
-                obs, rewards, terms = env.step(actions.tolist())
+                obs, rewards, terms, _, _ = env.step(actions.tolist())
                 obs = torch.tensor(obs).to(device)
                 env.render()
                 episodic_return += sum(rewards)
