@@ -8,7 +8,7 @@ import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self, num_agents=2, num_boxes=1, width=3, height=3, min_helpers=2, max_cycle=100, fps=4, pos_mode=0, seed=None):
+    def __init__(self, num_agents=2, num_boxes=1, width=4, height=3, min_helpers=2, max_cycle=100, fps=4, pos_mode=0, seed=1):
         self.num_boxes = num_boxes
         self.width, self.height = width, height
         self.min_helpers = min_helpers
@@ -16,7 +16,7 @@ class Warehouse(ParallelEnv):
         self.fps = fps
         self.pos_mode = pos_mode
         self.render_mode = 'human'
-        self.state_space_size = 4 + 2 * num_boxes
+        self.state_space_size = 4 + 4 * num_boxes
         self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "stay", 5: "lift"}
         self.motion =       {0: (0,-1), 1: (0,1),  2: (-1,0), 3: (1,0),   4: (0,0),  5: (0,0)}
         self.num_actions = len(self.action_label)
@@ -24,15 +24,12 @@ class Warehouse(ParallelEnv):
         self.num_episodes = 0
         self.metadata["render_fps"] = fps
         self.seed = seed
-        # place goals
         self.goal = Target(0, self)
-
-        # place agents
+        self.boxes = [Box(i,self) for i in range(num_boxes)]
+        self.possible_boxes = self.boxes[:]
         random.seed(seed)
         self.agents = [Agent(i,self) for i in range(num_agents)]
         self.possible_agents = self.agents[:]
-        self.boxes = [Box(i,self) for i in range(num_boxes)]
-        self.possible_boxes = self.boxes[:]
 
     def get_random_cell(self):
         x,y = random.randrange(self.width), random.randrange(self.height)

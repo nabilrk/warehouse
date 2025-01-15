@@ -1,6 +1,17 @@
 from env.warehouse import Warehouse
 from arguments import parse_args
 
+def init():
+    print("init...")
+    args = parse_args()
+    total_episodic_return = 0.0
+    for episode in range(args.num_episodes):
+        print(f"episode {episode}")
+        env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
+        env.render()
+        env.reset()
+        env.render()
+
 def main():
     print("trial...")
     args = parse_args()
@@ -25,4 +36,4 @@ def main():
     print(f"Average reward for {args.num_episodes} episodes is {average_reward:.2%}")
 
 if __name__ == "__main__":
-    main()
+    init()

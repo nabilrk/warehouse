@@ -110,13 +110,12 @@ class Agent:
         self.collision = False
         self.timestep += 1
         self.statistics[action] += 1
-        self.box = self.get_box_at_pos()
-        if self.box is not None:
+        if self.box is not None and self.box.pos == self.pos:
             self.box.step(action)
-            self.found = True
         self.move(action)
     
     def advance(self):
+        if self.box is None: self.box = self.get_box_at_pos()
         observation = self.get_observation()
         reward = self.get_reward_no_box() if self.model.num_boxes == 0 else self.get_reward()
         status = self.get_status()
@@ -124,6 +123,9 @@ class Agent:
         self.episodic_return += reward
         term = self.timestep >= self.model.max_cycle
         info = self.get_info()
+        self.found = True
+        if self.box is not None and self.box.pos == self.pos:
+            self.found = True
         return observation, reward, status, term, info
 
     def _get_reward_(self):
@@ -140,14 +142,14 @@ class Agent:
         return reward
     
     def get_reward(self):
-        if self.model.terminal():
+        if self.box is not None and self.box.pos == self.model.goal.pos:
             reward = 1.0
         # elif self.get_box_at_pos() is not None and not self.found:
         #     reward = 0.5
         elif self.collision:
             reward = -0.05
-        elif self.moved:
-            reward = -0.01
+        # elif self.moved:
+        #     reward = -0.01
         else:
             reward = -0.01
         return reward
@@ -167,6 +169,10 @@ class Agent:
     def get_observation(self):
         box_pos = tuple(item for box in self.model.boxes for item in box.pos)
         observation = self.pos + box_pos + self.model.goal.pos
+        if self.box is not None and self.box.lifted:
+            observation += (1,0)
+        else:
+            observation += (0,1)
         assert(len(observation) == self.model.state_space_size)
         return [float(obs) for obs in observation]
 
@@ -174,7 +180,8 @@ class Agent:
         if self.model.num_boxes == 0:
             return self.pos == self.model.goal.pos
         else:
-            return self.model.terminal() or (self.found and self.box is None)
+            box_lost = self.box is not None and self.found and self.box.pos != self.pos
+            return self.model.terminal() or box_lost
     
     def get_info(self):
         return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
@@ -187,6 +194,7 @@ class Agent:
         self.found = False
         self.goal_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
+    
     
     def get_box_at_pos(self):
         for box in self.model.boxes:
