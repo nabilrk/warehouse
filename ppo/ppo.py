@@ -113,14 +113,14 @@ def train():
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             if global_step % 100 == 0:
-                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, action {action.tolist()}, episodic_return={item["episodic_return"]}")
+                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, action {action.tolist()}, episodic_return={item['episodic_return']}")
             for idx, item in enumerate(info):
                 player_idx = idx
                 # if any(done) or any(trunc):
                 if any(done):
                     # print(f"global_step={global_step}, {player_idx}-episodic_return={item["episodic_return"]}")
-                    writer.add_scalar(f"charts/episodic_return-player{player_idx}", item["episodic_return"], global_step)
-                    writer.add_scalar(f"charts/episodic_length-player{player_idx}", item["episodic_length"], global_step)
+                    writer.add_scalar(f"charts/episodic_return-player{player_idx}", item['episodic_return'], global_step)
+                    writer.add_scalar(f"charts/episodic_length-player{player_idx}", item['episodic_length'], global_step)
             if any(done):
                 next_obs, reward, done, _, info = env.reset()
                 next_obs = torch.Tensor(next_obs).to(device)
