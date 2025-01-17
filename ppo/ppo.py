@@ -247,7 +247,7 @@ def test():
             while not (terminal or truncate):
                 actions, _, _, _ = ann.get_action_and_value(obs)
                 obs, rewards, terms, truncs, infos = env.step(actions.tolist())
-                print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}, truncs={truncs}, info={infos}")
+                print(f"actions={actions.tolist()}, obs={obs}, rewards={rewards}, terms={terms}, truncs={truncs}, info={infos}")
                 obs = torch.tensor(obs).to(device)
                 env.render()
                 terminal, truncate = any(terms), any(truncs)

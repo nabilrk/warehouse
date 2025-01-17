@@ -36,4 +36,4 @@ def main():
     print(f"Average reward for {args.num_episodes} episodes is {average_reward:.2%}")
 
 if __name__ == "__main__":
-    init()
+    main()
