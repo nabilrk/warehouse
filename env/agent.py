@@ -123,6 +123,7 @@ class Agent:
         self.episodic_return += reward
         term = self.timestep >= self.model.max_cycle
         info = self.get_info()
+        self.found = True
         if self.box is not None and self.box.pos == self.pos:
             self.found = True
         return observation, reward, status, term, info
@@ -183,14 +184,14 @@ class Agent:
             return self.model.terminal() or box_lost
     
     def get_info(self):
-        return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None}
+        return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None, "found": self.found}
     
     def reset(self):
         self.timestep = 0
         self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
-        self.box = None
+        # self.box = None
         self.found = False
         self.goal_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
