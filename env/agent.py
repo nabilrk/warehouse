@@ -117,55 +117,24 @@ class Agent:
     def advance(self):
         if self.box is None: self.box = self.get_box_at_pos()
         observation = self.get_observation()
-        reward = self.get_reward_no_box() if self.model.num_boxes == 0 else self.get_reward()
+        reward = self.get_reward()
         status = self.get_status()
         self.episodic_length += 1
         self.episodic_return += reward
         term = self.timestep >= self.model.max_cycle
         info = self.get_info()
-        self.found = True
-        if self.box is not None and self.box.pos == self.pos:
-            self.found = True
+        if self.box is not None: self.found = True
         return observation, reward, status, term, info
 
-    def _get_reward_(self):
-        if self.model.terminal():
-            reward = 1.0
-        elif self.get_box_at_pos() is not None and not self.found:
-            reward = 0.5
-        elif self.collision:
-            reward = -0.1
-        elif self.moved:
-            reward = -0.05
-        else:
-            reward = -0.01
-        return reward
-    
     def get_reward(self):
         if self.box is not None and self.box.pos == self.model.goal.pos:
             reward = 1.0
-        # elif self.get_box_at_pos() is not None and not self.found:
-        #     reward = 0.5
         elif self.collision:
             reward = -0.05
-        # elif self.moved:
-        #     reward = -0.01
         else:
             reward = -0.01
         return reward
     
-    def get_reward_no_box(self):
-        if self.pos == self.model.goal.pos and not self.goal_reached:
-            reward = 1.0
-            self.goal_reached = True
-        elif self.collision:
-            reward = -0.05
-        elif self.moved:
-            reward = -0.01
-        else:
-            reward = -0.01
-        return reward
-
     def get_observation(self):
         box_pos = tuple(item for box in self.model.boxes for item in box.pos)
         observation = self.pos + box_pos + self.model.goal.pos

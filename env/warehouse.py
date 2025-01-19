@@ -27,7 +27,7 @@ class Warehouse(ParallelEnv):
         self.goal = Target(0, self)
         self.boxes = [Box(i,self) for i in range(num_boxes)]
         self.possible_boxes = self.boxes[:]
-        random.seed(seed)
+        random.seed(self.seed)
         self.agents = [Agent(i,self) for i in range(num_agents)]
         self.possible_agents = self.agents[:]
 

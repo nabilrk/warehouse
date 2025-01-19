@@ -1,16 +1,7 @@
 trial...
 episode 0
-actions=[3, 3], obs=[[3.0, 9.0, 9.0, 9.0], [2.0, 4.0, 9.0, 9.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['(3, 9)None', '(2, 4)None']
-actions=[3, 3], obs=[[4.0, 9.0, 9.0, 9.0], [3.0, 4.0, 9.0, 9.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['(4, 9)None', '(3, 4)None']
-actions=[3, 3], obs=[[5.0, 9.0, 9.0, 9.0], [4.0, 4.0, 9.0, 9.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['(5, 9)None', '(4, 4)None']
-actions=[3, 3], obs=[[6.0, 9.0, 9.0, 9.0], [5.0, 4.0, 9.0, 9.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['(6, 9)None', '(5, 4)None']
-actions=[3, 3], obs=[[7.0, 9.0, 9.0, 9.0], [6.0, 4.0, 9.0, 9.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['(7, 9)None', '(6, 4)None']
-actions=[3, 3], obs=[[8.0, 9.0, 9.0, 9.0], [7.0, 4.0, 9.0, 9.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['(8, 9)None', '(7, 4)None']
-actions=[3, 3], obs=[[9.0, 9.0, 9.0, 9.0], [8.0, 4.0, 9.0, 9.0]], rewards=[1.0, -0.01], terms=[True, False], truncs=[False, False], info=['(9, 9)None', '(8, 4)None']
-actions=[4, 3], obs=[[9.0, 9.0, 9.0, 9.0], [9.0, 4.0, 9.0, 9.0]], rewards=[1.0, -0.01], terms=[True, False], truncs=[False, False], info=['(9, 9)None', '(9, 4)None']
-actions=[4, 1], obs=[[9.0, 9.0, 9.0, 9.0], [9.0, 5.0, 9.0, 9.0]], rewards=[1.0, -0.01], terms=[True, False], truncs=[False, False], info=['(9, 9)None', '(9, 5)None']
-actions=[4, 1], obs=[[9.0, 9.0, 9.0, 9.0], [9.0, 6.0, 9.0, 9.0]], rewards=[1.0, -0.01], terms=[True, False], truncs=[False, False], info=['(9, 9)None', '(9, 6)None']
-actions=[4, 1], obs=[[9.0, 9.0, 9.0, 9.0], [9.0, 7.0, 9.0, 9.0]], rewards=[1.0, -0.01], terms=[True, False], truncs=[False, False], info=['(9, 9)None', '(9, 7)None']
-actions=[4, 1], obs=[[9.0, 9.0, 9.0, 9.0], [9.0, 8.0, 9.0, 9.0]], rewards=[1.0, -0.01], terms=[True, False], truncs=[False, False], info=['(9, 9)None', '(9, 8)None']
-actions=[4, 1], obs=[[9.0, 9.0, 9.0, 9.0], [9.0, 9.0, 9.0, 9.0]], rewards=[1.0, 1.0], terms=[True, True], truncs=[False, False], info=['(9, 9)None', '(9, 9)None']
-Average reward for 1 episodes is 391.00%
+actions=[2, 2], obs=[[2.0, 1.0, 1.0, 1.0, 2.0, 1.0, 0.0], [1.0, 2.0, 1.0, 1.0, 2.0, 1.0, 0.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['agent pos: (2, 1) box: None found: False', 'agent pos: (1, 2) box: None found: False']
+actions=[2, 0], obs=[[1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 0.0], [1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 0.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['agent pos: (1, 1) box: ((1, 1), [0, 0, 0, 0, 0, 0], False) found: False', 'agent pos: (1, 1) box: ((1, 1), [0, 0, 0, 0, 0, 0], False) found: False']
+actions=[5, 5], obs=[[1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 1.0]], rewards=[-0.01, -0.01], terms=[False, False], truncs=[False, False], info=['agent pos: (1, 1) box: ((1, 1), [0, 0, 0, 0, 0, 0], True) found: True', 'agent pos: (1, 1) box: ((1, 1), [0, 0, 0, 0, 0, 0], True) found: True']
+actions=[3, 3], obs=[[2.0, 1.0, 2.0, 1.0, 2.0, 1.0, 1.0], [2.0, 1.0, 2.0, 1.0, 2.0, 1.0, 1.0]], rewards=[1.0, 1.0], terms=[True, True], truncs=[False, False], info=['agent pos: (2, 1) box: ((2, 1), [0, 0, 0, 0, 0, 0], True) found: True', 'agent pos: (2, 1) box: ((2, 1), [0, 0, 0, 0, 0, 0], True) found: True']
+Average reward for 1 episodes is 97.00%
