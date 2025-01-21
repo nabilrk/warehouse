@@ -23,7 +23,7 @@ class Warehouse(ParallelEnv):
         self.grid = Grid(width, height)
         self.num_episodes = 0
         self.metadata["render_fps"] = fps
-        self.seed = seed
+        # self.seed = seed
         self.goal = Target(0, self)
         self.boxes = [Box(i,self) for i in range(num_boxes)]
         self.possible_boxes = self.boxes[:]
