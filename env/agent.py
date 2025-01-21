@@ -7,7 +7,12 @@ class Agent:
         self.model = model
         self.color = "blue"
         self.radius = 0.5
-        self.model.grid.place(self, self.model.get_random_cell())
+        if self.unique_id % 2 == 0:
+            self.pos = (0,1)
+        else:
+            self.pos = (1,0)
+        self.model.grid.place(self, self.pos)
+        self.start_pos = self.pos
         self.collision = False
         self.statistics = [0]*self.model.num_actions
         self.episodic_length = 0
@@ -157,7 +162,10 @@ class Agent:
     
     def reset(self):
         self.timestep = 0
-        self.model.grid.move(self, self.model.get_random_cell())
+        if self.model.pos_mode == 0:
+            self.model.grid.move(self, self.start_pos)
+        else:
+            self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
         # self.box = None
