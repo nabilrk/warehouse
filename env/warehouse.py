@@ -63,6 +63,8 @@ class Warehouse(ParallelEnv):
     
     def step(self, actions):
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
+        for box in self.boxes:
+            box.reset_action_count()
         for agent, action in zip(self.agents, actions):
             agent.step(action)
         for box in self.boxes:

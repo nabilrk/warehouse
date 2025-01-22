@@ -1,6 +1,24 @@
 from env.warehouse import Warehouse
 from arguments import parse_args
 
+def act():
+    print("trial...")
+    args = parse_args()
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
+    actions = [[3, 1],[0, 5],[5, 5],[3, 3]]
+    obs, reward, term, trunc, infos = env.reset()
+    print(f"actions={"none"}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'agent pos: {info["pos"]} box: {info["box"]} found: {info["found"]}' for info in infos]}")
+    env.render()
+    for action in actions:
+        obs, reward, term, trunc, infos = env.step(action)
+        print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'agent pos: {info["pos"]} box: {info["box"]} found: {info["found"]}' for info in infos]}")
+        env.render()
+    total_episodic_return = sum([info["episodic_return"] for info in infos])
+
+   
+    average_reward = total_episodic_return / args.num_agents
+    print(f"Average reward the episode is {average_reward:.2%}")
+
 def init():
     print("init...")
     args = parse_args()
@@ -19,7 +37,8 @@ def main():
     env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
     for episode in range(args.num_episodes):
         print(f"episode {episode}")
-        obs, _, _, _, _ = env.reset()
+        obs, reward, term, trunc, infos = env.reset()
+        print(f"actions={"none"}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'agent pos: {info["pos"]} box: {info["box"]} found: {info["found"]}' for info in infos]}")
         env.render()
         terminal, truncate = False, False
         while not (terminal or truncate):
@@ -36,4 +55,4 @@ def main():
     print(f"Average reward for {args.num_episodes} episodes is {average_reward:.2%}")
 
 if __name__ == "__main__":
-    main()
+    act()

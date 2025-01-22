@@ -35,7 +35,7 @@ class Box:
         else:
             self.lifted = False
             self.color = "chocolate"
-        self.reset_action_count()
+        # self.reset_action_count()
 
     def reset_action_count(self):
         self.action_count = [0] * self.model.num_actions

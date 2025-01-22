@@ -10,7 +10,7 @@ class Agent:
         if self.unique_id % 2 == 0:
             self.pos = (0,2)
         else:
-            self.pos = (2,0)
+            self.pos = (1,0)
         self.model.grid.place(self, self.pos)
         self.start_pos = self.pos
         self.collision = False
