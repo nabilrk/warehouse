@@ -8,7 +8,7 @@ class Agent:
         self.color = "blue"
         self.radius = 0.5
         if self.unique_id % 2 == 0:
-            self.pos = (0,2)
+            self.pos = (0,1)
         else:
             self.pos = (1,0)
         self.model.grid.place(self, self.pos)

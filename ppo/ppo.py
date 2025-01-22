@@ -88,7 +88,7 @@ def train():
 
         next_obs, _, done, _, _ = env.reset()
         next_obs = torch.Tensor(next_obs).to(device)
-        next_done = 0
+        next_done = torch.zeros(args.num_agents).to(device)
 
         for step in range(0, args.num_steps):
             global_step += 1
@@ -113,7 +113,7 @@ def train():
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             if global_step % 100 == 0:
-                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, action {action.tolist()}, episodic_return={item['episodic_return']}")
+                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, done {next_done.tolist()}, action {action.tolist()}, episodic_return={item['episodic_return']}")
             for idx, item in enumerate(info):
                 player_idx = idx
                 # if any(done) or any(trunc):
@@ -124,7 +124,7 @@ def train():
             if any(done):
                 next_obs, reward, done, _, info = env.reset()
                 next_obs = torch.Tensor(next_obs).to(device)
-                next_done = 0
+                next_done = torch.zeros(args.num_agents).to(device)
                 
 
         # bootstrap value if not done

@@ -1,10 +1,9 @@
 from env.warehouse import Warehouse
 from arguments import parse_args
+args = parse_args()
+env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
 
 def act():
-    print("trial...")
-    args = parse_args()
-    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
     actions = [[3, 1],[0, 5],[5, 5],[3, 3]]
     obs, reward, term, trunc, infos = env.reset()
     print(f"actions={"none"}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'agent pos: {info["pos"]} box: {info["box"]} found: {info["found"]}' for info in infos]}")
@@ -54,5 +53,13 @@ def main():
     average_reward = total_episodic_return / (args.num_episodes * args.num_agents)
     print(f"Average reward for {args.num_episodes} episodes is {average_reward:.2%}")
 
+# create unit text for box distance
+def test_distance():
+    env.reset()
+    env.render()
+    boxes = env.boxes
+    print([box.distance((3,2)) for box in boxes])
+
+
 if __name__ == "__main__":
-    act()
+    main()

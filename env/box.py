@@ -66,3 +66,8 @@ class Box:
     def get_info(self):
         output = f"helper : {self.helper} count: {self.action_count}"
         return output
+    
+    def distance(self):
+        tx,ty = self.model.goal.pos
+        bx,by = self.pos
+        return abs(bx-tx)+abs(by-ty)
