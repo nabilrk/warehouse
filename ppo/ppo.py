@@ -54,7 +54,7 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed, min_helpers=args.min_helpers)
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
     num_actions = env.num_actions
@@ -114,14 +114,13 @@ def train():
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             if global_step % 100 == 0:
                 print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, done {next_done.tolist()}, action {action.tolist()}, episodic_return={item['episodic_return']}")
-            for idx, item in enumerate(info):
-                player_idx = idx
-                # if any(done) or any(trunc):
-                if any(done):
+            if any(done):
+                for idx, item in enumerate(info):
+                    player_idx = idx
                     # print(f"global_step={global_step}, {player_idx}-episodic_return={item["episodic_return"]}")
                     writer.add_scalar(f"charts/episodic_return-player{player_idx}", item['episodic_return'], global_step)
                     writer.add_scalar(f"charts/episodic_length-player{player_idx}", item['episodic_length'], global_step)
-            if any(done):
+
                 next_obs, reward, done, _, info = env.reset()
                 next_obs = torch.Tensor(next_obs).to(device)
                 next_done = torch.zeros(args.num_agents).to(device)
@@ -232,7 +231,7 @@ def test():
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
-    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height,pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height,pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed, min_helpers=args.min_helpers)
     print(f"position mode: {env.pos_mode}")
     ann = torch.load("ann.pth")
     ann.eval()

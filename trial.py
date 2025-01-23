@@ -24,7 +24,7 @@ def init():
     total_episodic_return = 0.0
     for episode in range(args.num_episodes):
         print(f"episode {episode}")
-        env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
+        env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed, min_helpers=args.min_helpers)
         env.render()
         env.reset()
         env.render()
@@ -33,7 +33,7 @@ def main():
     print("trial...")
     args = parse_args()
     total_episodic_return = 0.0
-    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, seed=args.seed, min_helpers=args.min_helpers)
     for episode in range(args.num_episodes):
         print(f"episode {episode}")
         obs, reward, term, trunc, infos = env.reset()

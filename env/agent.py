@@ -8,9 +8,9 @@ class Agent:
         self.color = "blue"
         self.radius = 0.5
         if self.unique_id % 2 == 0:
-            self.pos = (0,1)
+            self.pos = (self.model.width-2,self.model.height-1)
         else:
-            self.pos = (1,0)
+            self.pos = (2,0)
         self.model.grid.place(self, self.pos)
         self.start_pos = self.pos
         self.collision = False
@@ -133,7 +133,9 @@ class Agent:
 
     def get_reward(self):
         if self.box is not None and self.box.pos == self.model.goal.pos:
-            reward = 1.0
+            reward = 0.9
+        elif self.get_box_at_pos() is not None:
+            reward = 0.1
         elif self.collision:
             reward = -0.05
         else:
