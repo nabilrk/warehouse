@@ -113,8 +113,8 @@ def train():
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             if global_step % 100 == 0:
-                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, done {next_done.tolist()}, action {action.tolist()}, episodic_return={item['episodic_return']}")
-            if any(done):
+                print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, done {next_done.tolist()}, action {action.tolist()}, episodic_return={[item['episodic_return'] for item in info]}")
+            if all(done):
                 for idx, item in enumerate(info):
                     player_idx = idx
                     # print(f"global_step={global_step}, {player_idx}-episodic_return={item["episodic_return"]}")
@@ -249,7 +249,7 @@ def test():
                 print(f"actions={actions.tolist()}, obs={obs}, rewards={rewards}, terms={terms}, truncs={truncs}, info={infos}")
                 obs = torch.tensor(obs).to(device)
                 env.render()
-                terminal, truncate = any(terms), any(truncs)
+                terminal, truncate = all(terms), all(truncs)
             total_episodic_return += sum([info["episodic_return"] for info in infos])
         average_reward = total_episodic_return/(args.num_episodes*env.num_agents)
         print(f"Average reward for {args.num_episodes} is {average_reward:.0%}")

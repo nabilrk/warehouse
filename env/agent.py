@@ -8,7 +8,8 @@ class Agent:
         self.color = "blue"
         self.radius = 0.5
         if self.unique_id % 2 == 0:
-            self.pos = (self.model.width-2,self.model.height-1)
+            # self.pos = (self.model.width-1,self.model.height-1)
+            self.pos = (0,2)
         else:
             self.pos = (2,0)
         self.model.grid.place(self, self.pos)
@@ -133,9 +134,9 @@ class Agent:
 
     def get_reward(self):
         if self.box is not None and self.box.pos == self.model.goal.pos:
-            reward = 0.9
-        elif self.get_box_at_pos() is not None:
-            reward = 0.1
+            reward = 1.0
+        # elif self.box is not None and self.box.lifted:
+        #     reward = 0.5
         elif self.collision:
             reward = -0.05
         else:
@@ -153,11 +154,12 @@ class Agent:
         return [float(obs) for obs in observation]
 
     def get_status(self):
-        if self.model.num_boxes == 0:
-            return self.pos == self.model.goal.pos
-        else:
-            box_lost = self.box is not None and self.found and self.box.pos != self.pos
-            return self.model.terminal() or box_lost
+        return self.box is not None and self.box.pos == self.model.goal.pos
+        # if self.model.num_boxes == 0:
+        #     return self.pos == self.model.goal.pos
+        # else:
+        #     box_lost = self.box is not None and self.found and self.box.pos != self.pos
+        #     return self.model.terminal() or box_lost
     
     def get_info(self):
         return {"pos": self.pos, "episodic_length": self.episodic_length, "episodic_return": self.episodic_return, "statistics": self.statistics, "timestep": self.timestep, "box": (self.box.pos,self.box.action_count,self.box.lifted) if self.box is not None else None, "found": self.found}
