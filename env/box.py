@@ -1,100 +1,73 @@
-import numpy as np
-
 class Box:
-    def __init__(self,unique_id,model,min_helpers):
+    def __init__(self, unique_id, model):
         self.unique_id = unique_id
         self.model = model
-        self.min_helpers = min_helpers
-        self.agenttype = "object"
         self.color = "chocolate"
-        self.reward = 0
-        self.layer = 0
         self.radius = 0.5
-        self.start_pos = None
-        self.pos = self.start_pos
-        self.min_helpers = min_helpers
+        self.start_pos = self.model.width//2-1, self.model.height//2
+        self.model.grid.place(self, self.start_pos)
         self.num_helpers = 0
-        # action count keeps track of all the actions on the object from the agents
-        self.action_count = [0] * self.model.get_num_actions()
+        self.action_count = [0] * self.model.num_actions
         self.lifted = False
-        self.lift_count = 0
-        # flags for ensuring that agent
         self.moved = False
-
-    def reset_action_count(self):
-        '''Resets the action count for the object after each step/advance function call sequence'''
-        for i in range(len(self.action_count)):
-            self.action_count[i] = 0
 
     def reset(self):
         self.moved = False
         self.lifted = False
         self.color = "chocolate"
-        if self.model.pos_mode == 0 or self.model.pos_mode == 1:
-            new_pos = self.start_pos
-        else:
-            new_pos = self.model.get_random_cell()
-        self.model.grid.move(self, new_pos)
+        self.model.grid.move(self, self.start_pos)
 
-    # step function is invoked by the agent's step function
     def step(self, action):
         self.action_count[action] += 1
 
     def advance(self):
         max_action_count = max(self.action_count)
-        if max_action_count == self.min_helpers:
-            action = self.action_count.index(self.min_helpers)
-            if action == 4 and not self.lifted:
+        if max_action_count == self.model.min_helpers:
+            action = self.action_count.index(max_action_count)
+            if action == 5 and not self.lifted:
                 self.lifted = True
-                self.lift_count += 1
                 self.color = "tan"
             elif self.lifted:
+                # print("box moving...")
                 self.move(action)
-                # if self.terminal():
-                #     self.moved = True
         elif max_action_count == 0:
             pass
         else:
             self.lifted = False
             self.color = "chocolate"
-        self.reset_action_count()
+        # self.reset_action_count()
+
+    def reset_action_count(self):
+        self.action_count = [0] * self.model.num_actions
 
     def get_new_position(self, action):
+        # print(f"action: {action}")
         x,y = self.pos
         new_pos = self.pos
-        # up
-        if action == 0:
-            new_pos =  x,y-1
-        # down
-        elif action == 1:
-            new_pos =  x,y+1
-        # left
-        elif action == 2:
-            new_pos =  x-1,y
-        # right
-        elif action == 3:
-            new_pos =  x+1,y
-        # lift
-        elif action > 3:
-            new_pos =  x,y
-        else:
-            raise Exception("ERROR: Invalid action")
+        dx,dy = self.model.motion[action]
+        new_pos = x+dx, y+dy
         if self.model.grid.out_of_bounds(new_pos):
             new_pos = self.pos
-            self.collision = True
         return new_pos
 
     def move(self, action):
+        # print("box moving...")
+        # print(f"box pos: {self.pos}")
+        # print(f"lifted: {self.lifted}")
         new_position = self.get_new_position(action)
+        # print(new_position)
         if not self.terminal():
             self.model.grid.move(self, new_position)
+            # print(f"box moved to {self.pos}")
 
     def terminal(self):
         return self.pos == self.model.goal.pos
     
-    def get_lift_count(self):
-        return self.lift_count
-    
-    def __str__(self):
+    def get_info(self):
         output = f"helper : {self.helper} count: {self.action_count}"
         return output
+    
+    def distance(self):
+        tx,ty = self.model.goal.pos
+        bx,by = self.pos
+        return abs(bx-tx)+abs(by-ty)
