@@ -222,7 +222,9 @@ def train():
         print("SPS:", int(global_step / (time.time() - start_time)))
         writer.add_scalar("charts/SPS", int(global_step / (time.time() - start_time)), global_step)
         torch.save(agent, "ann.pth")
-
+    end_time = time.time()
+    elapsed = (end_time-start_time)/60.0
+    print(f"Training time: {elapsed:.2f} minutes")
     env.close()
     writer.close()
 
