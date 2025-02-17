@@ -1,0 +1,1 @@
+box statistics ['lift count: 65804, goal count: 65190'] action_statistics=[[216846, 210890, 2778, 472373, 7194, 89855]]

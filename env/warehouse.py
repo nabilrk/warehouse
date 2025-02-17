@@ -144,6 +144,10 @@ class Warehouse(ParallelEnv):
         statistics = [agent.statistics for agent in self.agents]
         return statistics
     
+    def get_box_statistics(self):
+        statistics = [f"lift count: {box.lift_count}, goal count: {box.goal_count}" for box in self.boxes]
+        return statistics
+    
     def get_episode_stats(self):
         episode_stats = [agent.get_episode_stats() for agent in self.agents]
         return episode_stats
@@ -166,6 +170,13 @@ class Warehouse(ParallelEnv):
     
     def terminal(self):
         return all([box.terminal() for box in self.boxes])
+    
+    def write_log(self, filename):
+        with open(filename,"a") as f:
+            f.write(f"box statistics {self.get_box_statistics()} ")
+            # f.write(f"episode_statistics={self.get_statistics()} ")
+            f.write(f"action_statistics={self.get_statistics()}\n")
+
     
     def close(self):
         pygame.quit()

@@ -4,14 +4,18 @@ class Box:
         self.model = model
         self.color = "chocolate"
         self.radius = 0.5
-        self.start_pos = 1,1 # self.model.width//2-1, self.model.height//2-1
+        self.start_pos = self.model.width//2, self.model.height//2
         self.model.grid.place(self, self.start_pos)
         self.num_helpers = 0
         self.action_count = [0] * self.model.num_actions
         self.lifted = False
         self.moved = False
+        self.goal_count = 0
+        self.lift_count = 0
 
     def reset(self):
+        # self.goal_count = 0
+        # self.lift_count = 0
         self.moved = False
         self.lifted = False
         self.color = "chocolate"
@@ -27,9 +31,12 @@ class Box:
             if action == 5 and not self.lifted:
                 self.lifted = True
                 self.color = "tan"
+                self.lift_count += 1
             elif self.lifted:
                 # print("box moving...")
                 self.move(action)
+                if self.terminal():
+                    self.goal_count += 1
         elif max_action_count == 0:
             pass
         else:
@@ -59,7 +66,6 @@ class Box:
         if not self.terminal():
             self.model.grid.move(self, new_position)
             # print(f"box moved to {self.pos}")
-
     def terminal(self):
         return self.pos == self.model.goal.pos
     
