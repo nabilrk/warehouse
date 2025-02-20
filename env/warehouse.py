@@ -22,6 +22,7 @@ class Warehouse(ParallelEnv):
         self.num_actions = len(self.action_label)
         self.grid = Grid(width, height)
         self.num_episodes = 0
+        self.timesteps = 0
         self.metadata["render_fps"] = fps
         # self.seed = seed
         self.goal = Target(0, self)
@@ -76,6 +77,7 @@ class Warehouse(ParallelEnv):
             terminations.append(termination)
             truncations.append(truncation)
             infos.append(info)
+        self.timesteps += 1
         return observations, rewards, terminations, truncations, infos
     
     def reset(self):
@@ -141,7 +143,7 @@ class Warehouse(ParallelEnv):
         return self.num_agents
 
     def get_statistics(self):
-        statistics = [agent.statistics for agent in self.agents]
+        statistics = [dict(zip(self.action_label.values(),agent.statistics)) for agent in self.agents]
         return statistics
     
     def get_box_statistics(self):
@@ -173,13 +175,15 @@ class Warehouse(ParallelEnv):
     
     def write_log(self, filename):
         with open(filename,"a") as f:
-            f.write(f"box statistics {self.get_box_statistics()} ")
-            # f.write(f"episode_statistics={self.get_statistics()} ")
-            f.write(f"action_statistics={self.get_statistics()}\n")
+            f.write(f"abh: {self.num_agents}x{self.num_boxes}x{self.min_helpers}, ")
+            f.write(f"wxh: {self.width}x{self.height}, ")
+            f.write(f"pos mode: {self.pos_mode}, ")
+            f.write(f"timesteps: {self.timesteps:,}, ")
+            f.write(f"box statistics: {self.get_box_statistics()}, ")
+            f.write(f"action statistics: {self.get_statistics()}\n")
 
     
     def close(self):
         pygame.quit()
         self.window = None
         self.clock = None
-        
