@@ -5,3 +5,5 @@ abm: 1x1x1, wxh: 8x8, pos mode: 0timesteps: 99,968, box statistics: ['lift count
 abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 65804, goal count: 65190'], action statistics: [{'up': 216846, 'down': 210890, 'left': 2778, 'right': 472373, 'stay': 7194, 'lift': 89855}]
 abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 65804, goal count: 65190'], action statistics: [{'up': 216846, 'down': 210890, 'left': 2778, 'right': 472373, 'stay': 7194, 'lift': 89855}]
 abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 65804, goal count: 65190'], action statistics: [{'up': 216846, 'down': 210890, 'left': 2778, 'right': 472373, 'stay': 7194, 'lift': 89855}]
+abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 61573, goal count: 59883'], action statistics: [{'up': 249682, 'down': 248469, 'left': 2671, 'right': 432506, 'lift': 66608}]
+abh: 1x1x1, wxh: 9x9, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 1238, goal count: 1'], action statistics: [{'up': 229764, 'down': 187329, 'left': 176983, 'right': 196956, 'lift': 208904}]
