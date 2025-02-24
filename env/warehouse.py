@@ -17,8 +17,10 @@ class Warehouse(ParallelEnv):
         self.pos_mode = pos_mode
         self.render_mode = 'human'
         self.state_space_size = 4 + 2 * num_boxes + 1
-        self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "stay", 5: "lift"}
-        self.motion =       {0: (0,-1), 1: (0,1),  2: (-1,0), 3: (1,0),   4: (0,0),  5: (0,0)}
+        # self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "stay", 5: "lift"}
+        # self.motion =       {0: (0,-1), 1: (0,1),  2: (-1,0), 3: (1,0),   4: (0,0),  5: (0,0)}
+        self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "lift"}
+        self.motion =       {0: (0,-1), 1: (0,1),  2: (-1,0), 3: (1,0),   4: (0,0)}
         self.num_actions = len(self.action_label)
         self.grid = Grid(width, height)
         self.num_episodes = 0

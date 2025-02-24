@@ -3,3 +3,5 @@ box statistics ['lift count: 390, goal count: 0'] action_statistics=[[306770, 28
 1x1x1,8x8,pos mode0timesteps 99968,box statistics ['lift count: 164, goal count: 1'],action statistics=[[9610, 7872, 15463, 17146, 34158, 15719]]
 abm: 1x1x1, wxh: 8x8, pos mode: 0timesteps: 99,968, box statistics: ['lift count: 164, goal count: 1'], action statistics: [{0: 9610, 1: 7872, 2: 15463, 3: 17146, 4: 34158, 5: 15719}]
 abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 65804, goal count: 65190'], action statistics: [{'up': 216846, 'down': 210890, 'left': 2778, 'right': 472373, 'stay': 7194, 'lift': 89855}]
+abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 65804, goal count: 65190'], action statistics: [{'up': 216846, 'down': 210890, 'left': 2778, 'right': 472373, 'stay': 7194, 'lift': 89855}]
+abh: 1x1x1, wxh: 8x8, pos mode: 0, timesteps: 999,936, box statistics: ['lift count: 65804, goal count: 65190'], action statistics: [{'up': 216846, 'down': 210890, 'left': 2778, 'right': 472373, 'stay': 7194, 'lift': 89855}]

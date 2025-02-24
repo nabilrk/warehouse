@@ -12,7 +12,7 @@ def layer_init(layer, std=np.sqrt(2), bias_const=0.0):
 class ANN(nn.Module):
     def __init__(self, input, output):
         super().__init__()
-        num_nodes = 64
+        num_nodes = 128
         self.actor = nn.Sequential(
             layer_init(nn.Linear(input, num_nodes, bias=True)),
             nn.ReLU(),
