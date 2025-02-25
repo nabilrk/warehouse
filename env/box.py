@@ -4,7 +4,8 @@ class Box:
         self.model = model
         self.color = "chocolate"
         self.radius = 0.5
-        self.start_pos = self.model.width//2, self.model.height//2
+        # self.start_pos = self.model.width//2, self.model.height//2
+        self.start_pos = self.model.get_random_cell()
         self.model.grid.place(self, self.start_pos)
         self.num_helpers = 0
         self.action_count = [0] * self.model.num_actions
@@ -19,7 +20,8 @@ class Box:
         self.moved = False
         self.lifted = False
         self.color = "chocolate"
-        self.model.grid.move(self, self.start_pos)
+        p = self.model.get_random_cell() if self.model.pos_mode == 1 else self.start_pos
+        self.model.grid.move(self, p)
 
     def step(self, action):
         self.action_count[action] += 1

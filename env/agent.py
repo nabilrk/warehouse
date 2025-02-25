@@ -7,10 +7,11 @@ class Agent:
         self.model = model
         self.color = "blue"
         self.radius = 0.5
-        if self.unique_id % 2 == 0:
-            self.pos = (0,self.model.height-1)
-        else:
-            self.pos = (self.model.width-1,0)
+        # if self.unique_id % 2 == 0:
+        #     self.pos = (0,self.model.height-1)
+        # else:
+        #     self.pos = (self.model.width-1,0)
+        self.pos = self.model.get_random_cell()
         self.model.grid.place(self, self.pos)
         self.start_pos = self.pos
         self.collision = False
