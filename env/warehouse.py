@@ -105,7 +105,6 @@ class Warehouse(ParallelEnv):
             self._render()
 
     def _render_frame(self):
-        os.environ['SDL_VIDEO_WINDOW_POS'] = "100,100"
         window_size_factor = 64
         window_height, window_width = self.height * window_size_factor, self.width * window_size_factor
         pygame.init()
