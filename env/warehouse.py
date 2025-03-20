@@ -33,6 +33,10 @@ class Warehouse(ParallelEnv):
         # random.seed(self.seed)
         self.agents = [Agent(i,self) for i in range(num_agents)]
         self.possible_agents = self.agents[:]
+        pygame.init()
+        self.window_size_factor = 64
+        self.window_height, self.window_width = self.height * self.window_size_factor, self.width * self.window_size_factor
+        self.window = pygame.display.set_mode((self.window_width, self.window_height))
 
     def get_random_cell(self):
         x,y = random.randrange(self.width), random.randrange(self.height)
@@ -105,10 +109,8 @@ class Warehouse(ParallelEnv):
 
     def _render_frame(self):
         window_size_factor = 64
-        window_height, window_width = self.height * window_size_factor, self.width * window_size_factor
-        pygame.init()
+        window_height, window_width = self.window_height, self.window_width
         pygame.display.init()
-        self.window = pygame.display.set_mode((window_width, window_height))
         self.clock = pygame.time.Clock()
         canvas = pygame.Surface((window_width, window_height))
         canvas.fill((255, 255, 255))
