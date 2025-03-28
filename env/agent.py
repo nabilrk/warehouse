@@ -172,7 +172,7 @@ class Agent:
             self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
-        # self.box = None
+        self.box = None
         self.found = False
         self.goal_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
