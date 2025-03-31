@@ -55,32 +55,34 @@ class Agent:
                 return self.sample()
         return 4
     
-    def optimal(self):
-        x,y = self.pos
-        bx, by = self.model.boxes[0].pos
-        gx,gy = self.model.goal.pos
-        box = self.get_box_at_pos()
-        if x < bx:
+
+    def get_action(self,origin,destination):
+        ox,oy = origin
+        dx,dy = destination
+        if ox < dx:
             return 3
-        elif x > bx:
+        elif ox > dx:
             return 2
-        elif y < by:
+        elif oy < dy:
             return 1
-        elif y > by:
+        elif oy > dy:
             return 0
-        elif box is not None:
-            if not box.lifted:
-                return 5
-            elif x < gx:
-                return 3
-            elif x > gx:
-                return 2
-            elif y < gy:
-                return 1
-            elif y > gy:
-                return 0
-        return 4
+        else:
+            return 4
     
+    def optimal(self):
+        if self.box is None:
+            self.box = self.model.boxes[self.unique_id]
+        if self.box.pos == self.model.goal.pos:
+            return 4
+        if self.pos == self.box.pos and not self.box.lifted:
+            return 4
+        if self.pos != self.box.pos:
+            action = self.get_action(self.pos,self.box.pos)
+        else:
+            action = self.get_action(self.pos,self.model.goal.pos)
+        return action
+
     def optimal_nobox(self):
         x,y = self.pos
         gx,gy = self.model.goal.pos
@@ -102,7 +104,7 @@ class Agent:
         if self.model.grid.out_of_bounds(new_pos):
             new_pos = self.pos
             self.collision = True
-        elif action == 4 or action == 5:
+        elif action == 4:
             self.moved = False
         else:
             self.moved = True
@@ -135,8 +137,6 @@ class Agent:
     def get_reward(self):
         if self.box is not None and self.box.pos == self.model.goal.pos:
             reward = 1.0
-        # elif self.box is not None and self.box.lifted:
-        #     reward = 0.5
         elif self.collision:
             reward = -0.05
         else:
@@ -176,7 +176,6 @@ class Agent:
         self.found = False
         self.goal_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
-    
     
     def get_box_at_pos(self):
         for box in self.model.boxes:
