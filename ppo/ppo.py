@@ -55,6 +55,7 @@ def train():
 
     # env setup
     env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed, min_helpers=args.min_helpers)
+    # env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=args.max_cycle, fps=args.fps, pos_mode=args.pos_mode, seed=args.seed)
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
     num_actions = env.num_actions
@@ -77,6 +78,9 @@ def train():
     # TRY NOT TO MODIFY: start the game
     global_step = 0
     start_time = time.time()
+    next_obs, _, done, trunc, _ = env.reset()
+    next_obs = torch.Tensor(next_obs).to(device)
+    next_done = 0
     num_updates = args.total_timesteps // args.batch_size
 
     for update in range(1, num_updates + 1):
@@ -85,10 +89,6 @@ def train():
             frac = 1.0 - (update - 1.0) / num_updates
             lrnow = frac * args.learning_rate
             optimizer.param_groups[0]["lr"] = lrnow
-
-        next_obs, _, done, _, _ = env.reset()
-        next_obs = torch.Tensor(next_obs).to(device)
-        next_done = torch.zeros(args.num_agents).to(device)
 
         for step in range(0, args.num_steps):
             global_step += 1
@@ -103,28 +103,22 @@ def train():
             actions[step] = action
             logprobs[step] = logprob
 
-            # TRY NOT TO MODIFY: execute the game and log data.
-            # if all(done) or all(trunc):
-            # if any(done):
-            #     next_obs, reward, done, _, info = env.reset()
-            # else:
-            #     next_obs, reward, done, _, info = env.step(action.tolist())
-            next_obs, reward, done, _, info = env.step(action.tolist())
-            rewards[step] = torch.tensor(reward).to(device).view(-1)
-            next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             if global_step % 100 == 0:
                 print(f"global_step={global_step}, observation {next_obs.tolist()}, reward {reward}, done {next_done.tolist()}, action {action.tolist()}, episodic_return={[item['episodic_return'] for item in info]}")
+
+            # TRY NOT TO MODIFY: execute the game and log data.
+            if all(done) or all(trunc):
+                next_obs, reward, done, trunc, info = env.reset()
+            else:
+                next_obs, reward, done, trunc, info = env.step(action.tolist())
+            rewards[step] = torch.tensor(reward).to(device).view(-1)
+            next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(done).to(device)
             if all(done):
                 for idx, item in enumerate(info):
                     player_idx = idx
                     # print(f"global_step={global_step}, {player_idx}-episodic_return={item["episodic_return"]}")
                     writer.add_scalar(f"charts/episodic_return-player{player_idx}", item['episodic_return'], global_step)
                     writer.add_scalar(f"charts/episodic_length-player{player_idx}", item['episodic_length'], global_step)
-
-                next_obs, reward, done, _, info = env.reset()
-                next_obs = torch.Tensor(next_obs).to(device)
-                next_done = torch.zeros(args.num_agents).to(device)
-                
 
         # bootstrap value if not done
         with torch.no_grad():
@@ -222,10 +216,7 @@ def train():
         print("SPS:", int(global_step / (time.time() - start_time)))
         writer.add_scalar("charts/SPS", int(global_step / (time.time() - start_time)), global_step)
         torch.save(agent, "ann.pth")
-    if args.log != "None": env.write_log(args.log)
-    end_time = time.time()
-    elapsed = (end_time-start_time)/60.0
-    print(f"Training time: {elapsed:.2f} minutes")
+
     env.close()
     writer.close()
 
@@ -235,8 +226,7 @@ def test():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
     # env = Environment(num_agents=2,num_objects=2,width=3,height=3,pos_mode=0,env_mode=1,min_helpers=2)
     env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes, width=args.width,height=args.height,pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed, min_helpers=args.min_helpers)
-    print(f"position mode: {env.pos_mode}")
-    ann = torch.load("ann.pth", weights_only=False)
+    ann = torch.load("ann.pth")
     ann.eval()
     total_episodic_return = 0.0
     with torch.no_grad():
@@ -249,7 +239,7 @@ def test():
             while not (terminal or truncate):
                 actions, _, _, _ = ann.get_action_and_value(obs)
                 obs, rewards, terms, truncs, infos = env.step(actions.tolist())
-                print(f"actions={actions.tolist()}, obs={obs}, rewards={rewards}, terms={terms}, truncs={truncs}, info={infos}")
+                print(f"actions={actions}, obs={obs}, rewards={rewards}, terms={terms}, truncs={truncs}, info={infos}")
                 obs = torch.tensor(obs).to(device)
                 env.render()
                 terminal, truncate = all(terms), all(truncs)
