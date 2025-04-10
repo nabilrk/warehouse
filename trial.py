@@ -48,12 +48,12 @@ def main():
             env.render()
             terminal, truncate = all(term), all(trunc)
         total_episodic_return += sum([info["episodic_return"] for info in infos])
-        actions = [[0,2],[1,3]]
-        # action = env.sample()
-        for action in actions:
-            obs, reward, term, trunc, infos = env.step(action)
-            print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'agent pos: {info["pos"]} box: {info["box"]} found: {info["found"]}' for info in infos]}")
-            env.render()
+        # actions = [[0,2],[1,3]]
+        # # action = env.sample()
+        # for action in actions:
+        #     obs, reward, term, trunc, infos = env.step(action)
+        #     print(f"actions={action}, obs={obs}, rewards={reward}, terms={term}, truncs={trunc}, info={[f'agent pos: {info["pos"]} box: {info["box"]} found: {info["found"]}' for info in infos]}")
+        #     env.render()
 
    
     average_reward = total_episodic_return / (args.num_episodes * args.num_agents)
