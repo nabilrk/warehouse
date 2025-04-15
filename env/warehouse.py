@@ -5,7 +5,8 @@ from env.agent import Agent
 from env.box import Box
 from env.target import Target
 import random
-import os
+import cv2
+import numpy as np
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
@@ -34,8 +35,7 @@ class Warehouse(ParallelEnv):
         # random.seed(self.seed)
         self.agents = [Agent(i,self) for i in range(num_agents)]
         self.possible_agents = self.agents[:]
-        self.window = None
-
+        self.window, self.clock, self.fourcc, self.out = None, None, None, None
 
     def get_random_cell(self):
         x,y = random.randrange(self.width), random.randrange(self.height)
@@ -113,7 +113,10 @@ class Warehouse(ParallelEnv):
             pygame.init()
             pygame.display.init()
             self.window = pygame.display.set_mode((window_width, window_height))
-        self.clock = pygame.time.Clock()
+            self.clock = pygame.time.Clock()
+            # Set up video writer
+            self.fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+            self.out = cv2.VideoWriter("warehouse.mp4", self.fourcc, 60.0, (window_width, window_height))
         canvas = pygame.Surface((window_width, window_height))
         canvas.fill((255, 255, 255))
         # draw target
@@ -136,7 +139,18 @@ class Warehouse(ParallelEnv):
             pygame.draw.line(canvas, (0, 0, 0), (i * window_size_factor, 0), (i * window_size_factor, window_height))
         self.window.blit(canvas, canvas.get_rect())
         pygame.event.pump()
-        pygame.display.update()
+        pygame.display.flip()
+
+        # Capture the Pygame surface
+        self.frame = pygame.surfarray.array3d(self.window)
+        self.frame = np.transpose(self.frame, (1, 0, 2))  # Transpose to correct orientation
+        self.frame = cv2.cvtColor(self.frame, cv2.COLOR_RGB2BGR)  # Convert RGB to BGR for OpenCV
+
+
+        # Write frame to video
+        self.out.write(self.frame)
+
+        # self.clock.tick(60)  # Limit to 60 FPS
         self.clock.tick(self.metadata["render_fps"])
 
     def _render(self):
@@ -193,3 +207,5 @@ class Warehouse(ParallelEnv):
         pygame.quit()
         self.window = None
         self.clock = None
+        self.out.release()
+        cv2.destroyAllWindows()
