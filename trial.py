@@ -5,7 +5,8 @@ def main():
     print("trial...")
     args = parse_args()
     total_episodic_return = 0.0
-    env = Warehouse(num_agents=args.num_agents,width=args.width,height=args.height, max_cycle=25, fps=args.fps, seed=args.seed)
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, max_cycle=25, fps=args.fps, seed=args.seed)
+    print([box.tag_id for box in env.boxes])
     for episode in range(args.num_episodes):
         print(f"episode {episode}")
         obs, _, _, _, _ = env.reset()

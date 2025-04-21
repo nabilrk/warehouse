@@ -2,19 +2,21 @@ from pettingzoo import ParallelEnv
 from env.grid import Grid
 import pygame
 from env.agent import Agent
+from env.box import Box
 from env.target import Target
 import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self,num_agents=2,width=3,height=3,max_cycle=100,fps=4, pos_mode=0, seed=None):
+    def __init__(self,num_agents=2,num_boxes=1,width=3,height=3,max_cycle=100,fps=4, pos_mode=0, seed=None):
         self.agents = []
+        self.boxes = []
         self.width, self.height = width, height
         self.max_cycle = max_cycle
         self.fps = fps
         self.pos_mode = pos_mode
         self.render_mode = 'human'
-        self.state_space_size = 4
+        self.state_space_size = 2 + num_boxes*2
         self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "stay"}
         self.num_actions = len(self.get_action_space())
         self.grid = Grid(width, height)
@@ -24,11 +26,18 @@ class Warehouse(ParallelEnv):
         # place goals
         self.goal = Target(0, self)
 
-        # place agents
+        # place boxes
         random.seed(seed)
+
+        # place agents
+        # random.seed(seed)
         for i in range(num_agents):
             self.agents.append(Agent(i,self))
+
         self.possible_agents = self.agents[:]
+        
+        for i in range(num_boxes):
+            self.boxes.append(Box(i,self))
 
     def get_random_cell(self):
         x,y = random.randrange(self.width), random.randrange(self.height)
@@ -64,6 +73,8 @@ class Warehouse(ParallelEnv):
     def reset(self):
         if self.pos_mode == 0: random.seed(self.seed)
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
+        # for box in self.boxes[:]:
+            # box.reset()
         for agent in self.agents[:]:
             observation, reward, termination, truncation, info = agent.reset()
             observations.append(observation)
@@ -92,6 +103,12 @@ class Warehouse(ParallelEnv):
         # draw target
         tx, ty = self.goal.pos
         pygame.draw.rect(canvas, self.goal.color, pygame.Rect(tx * window_size_factor, ty * window_size_factor, window_size_factor, window_size_factor))
+
+        # draw boxes
+        for box in self.boxes:
+            box_x, box_y = box.pos
+            pygame.draw.rect(canvas, box.color, pygame.Rect(box_x * window_size_factor + window_size_factor//4, box_y * window_size_factor+ window_size_factor//4, window_size_factor//2, window_size_factor//2))
+
 
         # draw agents
         for agent in self.agents:

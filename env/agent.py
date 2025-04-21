@@ -12,7 +12,7 @@ class Agent:
         self.statistics = [0]*self.model.get_num_actions()
         self.episodic_length = 0
         self.episodic_return = 0.0
-        self.goal_reached = False
+        self.box_reached = False
         self.moved = False
         self.timestep = 0
 
@@ -84,9 +84,9 @@ class Agent:
         return observation, reward, status, term, info
 
     def get_reward(self):
-        if self.terminal() and not self.goal_reached:
+        if self.terminal() and not self.box_reached:
             reward = 1.0
-            self.goal_reached = True
+            self.box_reached = True
         elif self.collision:
             reward = -0.1
         elif self.moved:
@@ -96,9 +96,9 @@ class Agent:
         return reward
 
     def get_reward2(self):
-        if self.terminal() and not self.goal_reached:
+        if self.terminal() and not self.box_reached:
             reward = 1.0
-            self.goal_reached = True
+            self.box_reached = True
         elif self.collision:
             reward = -0.25
         elif self.moved:
@@ -108,12 +108,12 @@ class Agent:
         return reward
 
     def get_observation(self):
-        obs = self.pos + self.model.goal.pos
+        obs = list(self.pos) + [p for box in self.model.boxes for p in box.pos]
         assert(len(obs) == self.model.state_space_size)
         return [float(n) for n in obs]
 
     def get_status(self):
-        return self.pos == self.model.goal.pos
+        return any([self.pos == box.pos for box in self.model.boxes])
     
     def get_info(self):
         return self.episodic_length, self.episodic_return
@@ -121,7 +121,7 @@ class Agent:
     def reset(self):
         self.timestep = 0
         self.moved = False
-        self.goal_reached = False
+        self.box_reached = False
         self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
@@ -136,4 +136,4 @@ class Agent:
         return self.statistics
     
     def terminal(self):
-        return self.pos == self.model.goal.pos
+        return any([self.pos == box.pos for box in self.model.boxes])
