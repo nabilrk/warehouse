@@ -177,7 +177,7 @@ class Warehouse(ParallelEnv):
         return len(self.get_action_space())
     
     def terminal(self):
-        return all([box.terminal() for box in self.boxes])
+        return all([agent.get_status() for agent in self.agents])
     
     def write_log(self, filename):
         with open(filename,"a") as f:

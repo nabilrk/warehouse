@@ -18,7 +18,7 @@ class Agent:
         self.statistics = [0]*self.model.num_actions
         self.episodic_length = 0
         self.episodic_return = 0.0
-        self.goal_reached = False
+        self.box_reached = False
         self.timestep = 0
         # self.box = self.model.boxes[self.unique_id]
         self.box = self.model.boxes[self.unique_id//2]
@@ -136,10 +136,10 @@ class Agent:
         return observation, reward, status, term, info
 
     def get_reward(self):
-        if self.box is not None and self.box.pos == self.model.goal.pos and not self.goal_reached:
+        if self.box is not None and self.box.pos == self.model.goal.pos and not self.box_reached:
         # if self.model.terminal():
             reward = 1.0
-            self.goal_reached = True
+            self.box_reached = True
         elif self.collision:
             reward = -0.05
         else:
@@ -157,7 +157,7 @@ class Agent:
         return [float(obs) for obs in observation]
 
     def get_status(self):
-        return self.box is not None and self.box.pos == self.model.goal.pos
+        return self.box is not None and self.box.pos == self.pos
         # return self.model.terminal()
         # if self.model.num_boxes == 0:
         #     return self.pos == self.model.goal.pos
@@ -178,7 +178,7 @@ class Agent:
         self.episodic_return = 0.0
         # self.box = None
         self.found = False
-        self.goal_reached = False
+        self.box_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
     
     def get_box_at_pos(self):
