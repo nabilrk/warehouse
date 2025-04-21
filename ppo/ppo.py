@@ -226,8 +226,8 @@ def train():
     end_time = time.time()
     elapsed = (end_time-start_time)/60.0
     print(f"Training time: {elapsed:.2f} minutes")
-    env.close()
-    writer.close()
+    if env is not None: env.close()
+    if writer is not None: writer.close()
 
 def test():
     print("evaluation...")
