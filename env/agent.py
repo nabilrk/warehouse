@@ -21,7 +21,8 @@ class Agent:
         self.box_reached = False
         self.timestep = 0
         # self.box = self.model.boxes[self.unique_id]
-        self.box = self.model.boxes[self.unique_id//2]
+        # self.box = self.model.boxes[self.unique_id//2]
+        self.box = None
         self.found = False
 
     def sample(self):
@@ -176,7 +177,7 @@ class Agent:
             self.model.grid.move(self, self.model.get_random_cell())
         self.episodic_length = 0
         self.episodic_return = 0.0
-        # self.box = None
+        self.box = None
         self.found = False
         self.box_reached = False
         return self.get_observation(), 0.0, False, False, self.get_info()
