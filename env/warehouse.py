@@ -207,5 +207,5 @@ class Warehouse(ParallelEnv):
         pygame.quit()
         self.window = None
         self.clock = None
-        self.out.release()
+        if self.out is not None: self.out.release()
         cv2.destroyAllWindows()

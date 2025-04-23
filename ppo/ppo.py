@@ -60,12 +60,15 @@ def train():
     num_actions = env.num_actions
     observation_size = env.state_space_size
 
-    agent = ANN(observation_size, num_actions).to(device)
+    if os.path.exists(args.model):
+        agent = torch.load(args.model, weights_only=False)
+    else:
+        agent = ANN(observation_size, num_actions).to(device)
     optimizer = optim.Adam(agent.parameters(), lr=args.learning_rate, eps=1e-5)
 
     # Example usage
-    nn_model_file = "ann.pth"
-    delete_file(nn_model_file)
+    
+    # delete_file(nn_model_file)
     print(args.num_steps, num_agents, observation_size)
     obs = torch.zeros((args.num_steps, num_agents, observation_size)).to(device)
     actions = torch.zeros((args.num_steps, num_agents)).to(device)
