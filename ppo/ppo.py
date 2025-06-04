@@ -1,11 +1,6 @@
-# import importlib
-# import os
 import random
 import time
-
-# import gym
 import numpy as np
-# import supersuit as ss
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -13,16 +8,7 @@ from torch.utils.tensorboard import SummaryWriter
 from env.warehouse import Warehouse
 from arguments import parse_args
 from ppo.nn_model import ANN
-
 import os
-
-def delete_file(file_path):
-    """Delete the file at file_path if it exists."""
-    if os.path.exists(file_path):
-        os.remove(file_path)
-        print(f"{file_path} has been deleted.")
-    else:
-        print(f"{file_path} does not exist.")
 
 def train():
     args = parse_args()
@@ -60,16 +46,18 @@ def train():
     num_actions = env.num_actions
     observation_size = env.state_space_size
 
-    if os.path.exists(args.model):
-        agent = torch.load(args.model, weights_only=False)
-    else:
-        agent = ANN(observation_size, num_actions).to(device)
-    optimizer = optim.Adam(agent.parameters(), lr=args.learning_rate, eps=1e-5)
+    agents, optimizers = [], []
+    for i in range(num_agents):
+        filename = f"{args.model}{i}"
+        if os.path.exists(filename):
+            agent = torch.load(filename, weights_only=False)
+            agents.append(agent)
+        else:
+            agent = ANN(observation_size, num_actions).to(device)
+            agents.append(agent)
+        optimizer = optim.Adam(agent.parameters(), lr=args.learning_rate, eps=1e-5)
+        optimizers.append(optimizer)
 
-    # Example usage
-    
-    # delete_file(nn_model_file)
-    print(args.num_steps, num_agents, observation_size)
     obs = torch.zeros((args.num_steps, num_agents, observation_size)).to(device)
     actions = torch.zeros((args.num_steps, num_agents)).to(device)
     logprobs = torch.zeros((args.num_steps, num_agents)).to(device)
