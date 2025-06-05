@@ -1,18 +1,15 @@
-# import importlib
-# import os
 import random
 import time
+from pettingzoo.sisl import pursuit_v4
 
-# import gym
 import numpy as np
-# import supersuit as ss
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.tensorboard import SummaryWriter
-from env.warehouse import Warehouse
 from arguments import parse_args
 from ppo.nn_model import ANN
+from supersuit import flatten_v0
 
 import os
 
@@ -54,11 +51,15 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed, min_helpers=args.min_helpers)
+    env = pursuit_v4.parallel_env(x_size=5, y_size=5, n_evaders=4, n_pursuers=2, obs_range=1, render_mode="human", max_cycles=500)
+    env = flatten_v0(env)
+    env.reset()
     num_agents = env.num_agents
     print(f"num_agents={env.agents}")
-    num_actions = env.num_actions
-    observation_size = env.state_space_size
+    agent = env.agents[0]
+    num_actions = env.action_space(agent).n
+    observation_size = env.observation_space(agent).shape
+    print(observation_size)
 
     if os.path.exists(args.model):
         agent = torch.load(args.model, weights_only=False)
@@ -70,7 +71,7 @@ def train():
     
     # delete_file(nn_model_file)
     print(args.num_steps, num_agents, observation_size)
-    obs = torch.zeros((args.num_steps, num_agents, observation_size)).to(device)
+    obs = torch.zeros((args.num_steps, num_agents) + observation_size).to(device)
     actions = torch.zeros((args.num_steps, num_agents)).to(device)
     logprobs = torch.zeros((args.num_steps, num_agents)).to(device)
     rewards = torch.zeros((args.num_steps, num_agents)).to(device)
@@ -89,7 +90,7 @@ def train():
             lrnow = frac * args.learning_rate
             optimizer.param_groups[0]["lr"] = lrnow
 
-        next_obs, _, done, _, _ = env.reset()
+        next_obs, _ = env.reset()
         next_obs = torch.Tensor(next_obs).to(device)
         next_done = torch.zeros(args.num_agents).to(device)
 
