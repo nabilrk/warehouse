@@ -12,13 +12,15 @@ class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
     def __init__(self, num_agents=2, num_boxes=1, width=4, height=3, min_helpers=2, max_cycle=100, fps=4, pos_mode=0, seed=1):
         self.num_boxes = num_boxes
+        self.max_boxes = 5
         self.width, self.height = width, height
         self.min_helpers = min_helpers
         self.max_cycle = max_cycle
         self.fps = fps
         self.pos_mode = pos_mode
         self.render_mode = 'human'
-        self.state_space_size = 4 + 2 * num_boxes + 1
+        # self.state_space_size = 4 + 2 * num_boxes + 1
+        self.state_space_size = 2 + 2 * self.max_boxes + 1
         # self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "stay", 5: "lift"}
         # self.motion =       {0: (0,-1), 1: (0,1),  2: (-1,0), 3: (1,0),   4: (0,0),  5: (0,0)}
         self.action_label = {0: "up",   1: "down", 2: "left", 3: "right", 4: "lift"}
