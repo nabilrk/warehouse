@@ -1,17 +1,16 @@
-# from ppo_warehouse import train, test, parse_args
-# from ppo import train, test, parse_args
-# import ppo_warehouse as ppo
-from ppo.ppo import parse_args,train, test
-# from arguments import parse_args
+from ppo.ppo import parse_args, IPPO
+from arguments import parse_args
+from env.warehouse import Warehouse
+import torch
 
 def main():
     args = parse_args()
-    # parser = argparse.ArgumentParser()
-    # parser.add_argument("--train", action = 'store_false', help='run the ppo training alogirthm')
-    # parser.add_argument("--test", action = 'store_true', help='run the ppo test algorithm')
-    # args = parser.parse_args()
-    if args.train: train()
-    if args.test: test()
+    device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
+    env = Warehouse(num_agents=args.num_agents,num_boxes=args.num_boxes,width=args.width,height=args.height, pos_mode=args.pos_mode, max_cycle=args.max_cycle, seed=args.seed, min_helpers=args.min_helpers)
+    train_agent = IPPO(env, device, args)
+
+    if args.train: train_agent.train()
+    # if args.test: test()
 
 if __name__ == '__main__':
     main()
