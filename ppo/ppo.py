@@ -8,6 +8,7 @@ from torch.utils.tensorboard import SummaryWriter
 from ppo.nn_model import ANN
 import os
 import wandb
+from collections import namedtuple
 
 class IPPO:
     def __init__(self, env, device, args):
@@ -47,6 +48,7 @@ class IPPO:
 
     def initialize_batch(self):
         batches = {}
+        batch = namedtuple('batch', ['obs','actions','logprobs','rewards','dones','values'])
         for agent_id in self.env.agents:
             obs = torch.zeros((self.args.num_steps, self.env.num_agents, self.env.state_space_size)).to(self.device)
             actions = torch.zeros((self.args.num_steps, self.env.num_agents)).to(self.device)
@@ -54,7 +56,7 @@ class IPPO:
             rewards = torch.zeros((self.args.num_steps, self.env.num_agents)).to(self.device)
             dones = torch.zeros((self.args.num_steps, self.env.num_agents)).to(self.device)
             values = torch.zeros((self.args.num_steps, self.env.num_agents)).to(self.device)
-            batches[agent_id] = obs, actions, logprobs, rewards, dones, values
+            batches[agent_id] = batch(obs, actions, logprobs, rewards, dones, values)
         return batches
 
     def anneal_rate(self, update):
@@ -89,10 +91,10 @@ class IPPO:
         next_done = torch.zeros(self.env.num_agents).to(self.device)
         return next_obs, next_done
     
-    def batch_train(self, update):
-        for step in range(0, self.args.num_steps):
-            self.global_step += 1
-            obs[step] = next_obs
+    def train_step(self):
+        for agent_id in self.env.agents:
+            
+            self.batches[agent_id].obs = next_obs
             dones[step] = next_done
 
             with torch.no_grad():
@@ -114,6 +116,13 @@ class IPPO:
                     self.writer.add_scalar(f"charts/episodic_length-player{player_idx}", item['episodic_length'], self.global_step)
 
                 next_obs, next_done = self.reset_env()
+
+    
+    def batch_train(self, update):
+        for step in range(0, self.args.num_steps):
+            self.global_step += 1
+            self.train_step()
+
 
     def train(self):
         self.track()
