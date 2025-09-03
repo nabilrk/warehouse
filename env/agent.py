@@ -144,6 +144,16 @@ class Agent:
         return reward
     
     def get_observation(self):
+        box_pos = tuple(item for box in self.model.boxes for item in box.pos)
+        observation = self.pos + box_pos + self.model.goal.pos
+        if self.box is not None and self.box.lifted:
+            observation += (1,)
+        else:
+            observation += (0,)
+        assert(len(observation) == self.model.state_space_size)
+        return [float(obs) for obs in observation]
+    
+    def get_observation_(self):
         padding_size = (self.model.max_boxes-self.model.num_boxes) * 2
         box_pos = tuple(item for box in self.model.boxes for item in box.pos)
         padding = (0,) * padding_size
