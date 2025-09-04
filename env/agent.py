@@ -144,8 +144,9 @@ class Agent:
         return reward
     
     def get_observation(self):
+        agent_pos = tuple(item for agent in self.model.agents for item in agent.pos)
         box_pos = tuple(item for box in self.model.boxes for item in box.pos)
-        observation = self.pos + box_pos + self.model.goal.pos
+        observation = agent_pos + box_pos + self.model.goal.pos
         if self.box is not None and self.box.lifted:
             observation += (1,)
         else:
