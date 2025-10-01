@@ -32,6 +32,24 @@ class ANN(nn.Module):
             layer_init(nn.Linear(num_nodes, 1, bias=True), std=1),
         )
 
+        self.encoder = nn.Sequential(
+            nn.Linear(input, 128),
+            nn.ReLU(),
+            nn.Linear(128, 64),
+            nn.ReLU(),
+            nn.Linear(64, 32),
+            nn.ReLU()
+        )
+        # Decoder
+        self.decoder = nn.Sequential(
+            nn.Linear(32, 64),
+            nn.ReLU(),
+            nn.Linear(64, 128),
+            nn.ReLU(),
+            nn.Linear(128, 28 * 28),
+            nn.Sigmoid()
+        )
+
     def get_value(self, x):
         x = x.clone()
         return self.critic(x)

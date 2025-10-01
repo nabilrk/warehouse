@@ -4,3 +4,4 @@ runs
 *.pth
 *.mp4
 .gitignore
+data
