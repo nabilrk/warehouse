@@ -118,7 +118,7 @@ class Warehouse(ParallelEnv):
             self.clock = pygame.time.Clock()
             # Set up video writer
             self.fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-            self.out = cv2.VideoWriter("warehouse.mp4", self.fourcc, 60.0, (window_width, window_height))
+            self.out = cv2.VideoWriter("warehouse.mp4", self.fourcc, 8.0, (window_width, window_height))
         canvas = pygame.Surface((window_width, window_height))
         canvas.fill((255, 255, 255))
         # draw target
