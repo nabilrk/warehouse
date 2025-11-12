@@ -6,3 +6,4 @@ python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_0
 python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_000 --width=7 --height=7 --train --log=train_log.txt
 python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_000 --width=8 --height=8 --train --log=train_log.txt
 python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_000 --width=9 --height=9 --train --log=train_log.txt
+python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_000 --width=9 --height=9 --test --max_cycle=50
