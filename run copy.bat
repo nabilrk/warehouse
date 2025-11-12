@@ -1,9 +1,0 @@
-rm ann.pth
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=1_000_000 --width=2 --height=2 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=100_000 --width=3 --height=3 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=100_000 --width=4 --height=4 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=100_000 --width=5 --height=5 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=100_000 --width=6 --height=6 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=100_000 --width=7 --height=7 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_000 --width=8 --height=8 --train --log=train_log.txt
-python main.py --pos_mode=1 --num_agents=2 --num_boxes=1 --total-timesteps=250_000 --width=9 --height=9 --train --log=train_log.txt
