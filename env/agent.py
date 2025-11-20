@@ -20,7 +20,8 @@ class Agent:
         self.episodic_return = 0.0
         self.goal_reached = False
         self.timestep = 0
-        self.box = None
+        # self.box = None
+        self.box = self.model.boxes[self.unique_id%self.model.num_boxes]
         self.found = False
 
     def sample(self):
