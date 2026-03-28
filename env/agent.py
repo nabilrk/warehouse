@@ -135,8 +135,9 @@ class Agent:
     def get_reward(self):
         if self.box is not None and self.box.pos == self.model.goal.pos:
             reward = 1.0
-        # elif self.box is not None and self.box.lifted:
-        #     reward = 0.5
+        elif self.box is not None and self.box.lifted:
+            reward = 0.5
+            reward -= self.box.distance() * 0.01
         elif self.collision:
             reward = -0.05
         else:

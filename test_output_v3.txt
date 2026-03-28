@@ -1,0 +1,67 @@
+--- Starting Custom LBF Test ---
+
+Initial State:
+Step: 0
+   G      .      .      .      .   
+   .      .      .      .      .   
+   .      .     F2    P1(1)    .   
+   .      .    P0(1)    .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Both Agents LOAD
+SUCCESS: Food is being carried.
+Step: 1
+   G      .      .      .      .   
+   .      .      .      .      .   
+   .      .    *F2*   P1(1)    .   
+   .      .    P0(1)    .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Both Agents Move NORTH
+Step: 2
+   G      .      .      .      .   
+   .      .    *F2*   P1(1)    .   
+   .      .    P0(1)    .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Agent 0 WEST, Agent 1 SOUTH (Mismatch)
+Step: 3
+   G      .      .      .      .   
+   .      .    *F2*   P1(1)    .   
+   .      .    P0(1)    .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Move NORTH (2)
+Step: 4
+   G      .    *F2*   P1(1)    .   
+   .      .    P0(1)    .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Move WEST (1)
+Step: 5
+   G    *F2*   P1(1)    .      .   
+   .    P0(1)    .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Move WEST (2 - Delivery)
+SUCCESS: Game Over (Goal Reached).
+Rewards: [0.2, 0.2]
+Step: 6
+   G    P1(1)    .      .      .   
+ P0(1)    .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------

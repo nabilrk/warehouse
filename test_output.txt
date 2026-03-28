@@ -1,0 +1,70 @@
+--- Starting Custom LBF Test ---
+
+Initial State:
+Step: 0
+   G      .      .      .      .   
+   .      .      .      .      .   
+   .    P0(1)   F2    P1(1)    .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Both Agents LOAD
+SUCCESS: Food is being carried.
+Carriers: 2
+Step: 1
+   G      .      .      .      .   
+   .      .      .      .      .   
+   .    P0(1)  *F2*   P1(1)    .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Both Agents Move NORTH
+SUCCESS: Food moved North.
+Step: 2
+   G      .      .      .      .   
+   .    P0(1)  *F2*   P1(1)    .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Agent 0 NORTH, Agent 1 SOUTH
+SUCCESS: Food stayed put (Unsynchronized).
+Step: 3
+   G      .      .      .      .   
+   .    P0(1)  *F2*   P1(1)    .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Move WEST (1/2)
+Step: 4
+   G      .      .      .      .   
+ P0(1)  *F2*   P1(1)    .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Move WEST (2/2)
+Step: 5
+   G      .      .      .      .   
+ *F2*   P1(1)    .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------
+
+[Action] Move NORTH (Delivery)
+SUCCESS: Game Over (Goal Reached).
+Rewards: [0.2, 0.2]
+Step: 6
+   G    P1(1)    .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+   .      .      .      .      .   
+--------------------

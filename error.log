@@ -1,0 +1,39 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.2 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\nabil\workspace\warehouse\main.py", line 4, in <module>
+    from ppo.ppo import parse_args,train, test
+  File "C:\Users\nabil\workspace\warehouse\ppo\ppo.py", line 9, in <module>
+    import torch
+  File "C:\Users\nabil\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\__init__.py", line 2120, in <module>
+    from torch._higher_order_ops import cond
+  File "C:\Users\nabil\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_higher_order_ops\__init__.py", line 1, in <module>
+    from .cond import cond
+  File "C:\Users\nabil\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_higher_order_ops\cond.py", line 5, in <module>
+    import torch._subclasses.functional_tensor
+  File "C:\Users\nabil\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_subclasses\functional_tensor.py", line 42, in <module>
+    class FunctionalTensor(torch.Tensor):
+  File "C:\Users\nabil\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_subclasses\functional_tensor.py", line 258, in FunctionalTensor
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+C:\Users\nabil\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_subclasses\functional_tensor.py:258: UserWarning: Failed to initialize NumPy: _ARRAY_API not found (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+Traceback (most recent call last):
+num_agents=[<env.agent.Agent object at 0x000001A2A08CEAE0>, <env.agent.Agent object at 0x000001A2A14E5940>]
+128 2 7
+global_step=100, observation [[1.0, 3.0, 1.0, 0.0, 3.0, 3.0, 0.0], [2.0, 1.0, 1.0, 0.0, 3.0, 3.0, 0.0]], reward [-0.01, -0.01], done [0.0, 0.0], action [2, 3], episodic_return=[-1.8800000000000012, -1.8800000000000012]
+  File "C:\Users\nabil\workspace\warehouse\main.py", line 17, in <module>
+    main()
+  File "C:\Users\nabil\workspace\warehouse\main.py", line 13, in main
+    if args.train: train()
+                   ^^^^^^^
+  File "C:\Users\nabil\workspace\warehouse\ppo\ppo.py", line 166, in train
+    _, newlogprob, entropy, newvalue = agent.get_action_and_value(b_obs[mb_inds], b_actions.long()[mb_inds])
+                                                                  ~~~~~^^^^^^^^^
+RuntimeError: Could not infer dtype of numpy.int64
