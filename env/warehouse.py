@@ -83,10 +83,11 @@ class Warehouse(ParallelEnv):
     def _render_frame(self):
         window_size_factor = 64
         window_height, window_width = self.height * window_size_factor, self.width * window_size_factor
-        pygame.init()
-        pygame.display.init()
-        self.window = pygame.display.set_mode((window_width, window_height))
-        self.clock = pygame.time.Clock()
+        if not hasattr(self, 'window') or self.window is None:
+            pygame.init()
+            pygame.display.init()
+            self.window = pygame.display.set_mode((window_width, window_height))
+            self.clock = pygame.time.Clock()
         canvas = pygame.Surface((window_width, window_height))
         canvas.fill((255, 255, 255))
         # draw target
