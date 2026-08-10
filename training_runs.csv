@@ -1,0 +1,11 @@
+Run ID,Branch,Grid Size,Num Agents,Num Boxes,Target Location,Pos Mode,Total Timesteps,Modifications,Test Success,Notes
+1,main,3x3,2,1,Bottom Right,1,1000000,Initial setup,No,Agents farmed reward due to termination bug and got trapped
+2,main,3x3,2,1,Bottom Right,1,1000000,Fixed termination bug,No,Agents failed to coordinate rigid body movement
+3,feature/rigid-body-mechanics,2x2,2,1,Bottom Right,1,1000000,Allowed target overlap,No,Agents farmed +0.5 lift reward by dropping box repeatedly
+4,feature/rigid-body-mechanics,3x3,2,1,Bottom Right,1,1000000,Fixed lift reward + added Leader/Follower,No,Agents sat still to avoid movement penalty
+5,simple,5x5,2,0,Bottom Right,1,1000000,Stripped down baseline navigation,Yes,Agents successfully navigated to goal (83% avg reward)
+6,simple,8x8,2,0,Bottom Right,1,1000000,Increased grid size to 8x8,Yes,Agents successfully navigated to goal (70% avg reward)
+7,simple,10x10,2,0,Bottom Right,1,1000000,Increased grid size to 10x10,Yes,Agents successfully navigated to goal (56% avg reward)
+8,simple,10x10,4,0,Bottom Right,1,1000000,Increased agents to 4 on 10x10 grid,No,Agents failed to navigate (0% avg reward) likely due to deadlock/crowding
+9,simple,10x10,4,0,Bottom Right,1,10000000,10 million steps for 4 agents,Yes,Agents partially learned to navigate (23% avg reward)
+10,simple,10x10,4,0,Bottom Right,1,1000000,Reduced movement penalty to -0.01,Yes,Agents rapidly learned to navigate (90% avg reward)

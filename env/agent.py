@@ -90,7 +90,7 @@ class Agent:
         elif self.collision:
             reward = -0.1
         elif self.moved:
-            reward = -0.05
+            reward = -0.01
         else:
             reward = 0.0
         return reward
