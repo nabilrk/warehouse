@@ -9,3 +9,6 @@ Run ID,Branch,Grid Size,Num Agents,Num Boxes,Target Location,Pos Mode,Total Time
 8,simple,10x10,4,0,Bottom Right,1,1000000,Increased agents to 4 on 10x10 grid,No,Agents failed to navigate (0% avg reward) likely due to deadlock/crowding
 9,simple,10x10,4,0,Bottom Right,1,10000000,10 million steps for 4 agents,Yes,Agents partially learned to navigate (23% avg reward)
 10,simple,10x10,4,0,Bottom Right,1,1000000,Reduced movement penalty to -0.01,Yes,Agents rapidly learned to navigate (90% avg reward)
+11,feature/single-box,5x5,1,1,Bottom Right,1,1000000,Introduced Box carry mechanics,Yes,Agent successfully learned to carry the box (95% avg reward)
+12,feature/single-box,5x5,2,2,Bottom Right,1,2000000,Scaled up to 2 agents and 2 boxes with partial rewards,Yes,Agents learned to coordinate delivering both boxes (approx 1.3 max reward)
+13,feature/single-box,5x5,2,2,Bottom Right,1,1000000,Reduced movement penalty to -0.005 and collision penalty to -0.05,No,Agents failed to learn and converged to standing still (0.0 avg reward)

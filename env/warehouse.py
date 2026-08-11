@@ -3,18 +3,20 @@ from env.grid import Grid
 import pygame
 from env.agent import Agent
 from env.target import Target
+from env.box import Box
 import random
 
 class Warehouse(ParallelEnv):
     metadata = {'render.modes': ['human', 'rgb_array'], 'render_fps': 4}
-    def __init__(self,num_agents=2,width=3,height=3,max_cycle=100,fps=4, pos_mode=0, seed=None):
+    def __init__(self,num_agents=2,num_objects=1,width=3,height=3,max_cycle=100,fps=4, pos_mode=0, seed=None):
         self.agents = []
         self.width, self.height = width, height
         self.max_cycle = max_cycle
         self.fps = fps
         self.pos_mode = pos_mode
+        self.num_objects = num_objects
         self.render_mode = 'human'
-        self.state_space_size = 4
+        self.state_space_size = 2 + (2 * self.num_objects) + 2
         self.action_label = {0: "up", 1: "down", 2: "left", 3: "right", 4: "stay"}
         self.num_actions = len(self.get_action_space())
         self.grid = Grid(width, height)
@@ -23,6 +25,11 @@ class Warehouse(ParallelEnv):
         self.seed = seed
         # place goals
         self.goal = Target(0, self)
+        
+        # place boxes
+        self.boxes = []
+        for i in range(self.num_objects):
+            self.boxes.append(Box(100+i, self))
 
         # place agents
         random.seed(seed)
@@ -63,6 +70,9 @@ class Warehouse(ParallelEnv):
     
     def reset(self):
         if self.pos_mode == 0: random.seed(self.seed)
+        for box in self.boxes:
+            box.delivered = False
+            self.grid.move(box, self.get_random_cell())
         observations, rewards, terminations, truncations, infos = [], [], [], [], []
         for agent in self.agents[:]:
             observation, reward, termination, truncation, info = agent.reset()
@@ -93,6 +103,11 @@ class Warehouse(ParallelEnv):
         # draw target
         tx, ty = self.goal.pos
         pygame.draw.rect(canvas, self.goal.color, pygame.Rect(tx * window_size_factor, ty * window_size_factor, window_size_factor, window_size_factor))
+
+        # draw boxes
+        for box in self.boxes:
+            bx, by = box.pos
+            pygame.draw.rect(canvas, box.color, pygame.Rect(bx * window_size_factor + window_size_factor // 4, by * window_size_factor + window_size_factor // 4, window_size_factor // 2, window_size_factor // 2))
 
         # draw agents
         for agent in self.agents:

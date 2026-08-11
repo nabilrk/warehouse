@@ -15,6 +15,7 @@ class Agent:
         self.goal_reached = False
         self.moved = False
         self.timestep = 0
+        self.just_delivered_box = False
 
     def sample(self):
         action = random.choice(self.model.get_action_space())
@@ -64,8 +65,20 @@ class Agent:
         return new_pos
 
     def move(self, action):
+        carried_box = None
+        for box in self.model.boxes:
+            if self.pos == box.pos:
+                carried_box = box
+                break
+                
         new_position = self.get_new_position(action)
         self.model.grid.move(self, new_position)
+        
+        if carried_box:
+            self.model.grid.move(carried_box, self.pos)
+            if carried_box.pos == self.model.goal.pos and not carried_box.delivered:
+                carried_box.delivered = True
+                self.just_delivered_box = True
 
     # moves the agent
     def step(self, action):
@@ -84,15 +97,21 @@ class Agent:
         return observation, reward, status, term, info
 
     def get_reward(self):
+        reward = 0.0
         if self.terminal() and not self.goal_reached:
-            reward = 1.0
+            reward += 1.0
             self.goal_reached = True
-        elif self.collision:
-            reward = -0.1
-        elif self.moved:
-            reward = -0.01
-        else:
-            reward = 0.0
+        
+        if self.just_delivered_box:
+            reward += 1.0 / self.model.num_objects
+            self.just_delivered_box = False
+            
+        if not self.terminal():
+            if self.collision:
+                reward -= 0.05
+            elif self.moved:
+                reward -= 0.005
+        
         return reward
 
     def get_reward2(self):
@@ -108,12 +127,15 @@ class Agent:
         return reward
 
     def get_observation(self):
-        obs = self.pos + self.model.goal.pos
+        obs = list(self.pos)
+        for box in self.model.boxes:
+            obs.extend(list(box.pos))
+        obs.extend(list(self.model.goal.pos))
         assert(len(obs) == self.model.state_space_size)
         return [float(n) for n in obs]
 
     def get_status(self):
-        return self.pos == self.model.goal.pos
+        return all(box.pos == self.model.goal.pos for box in self.model.boxes)
     
     def get_info(self):
         return self.episodic_length, self.episodic_return
@@ -136,4 +158,4 @@ class Agent:
         return self.statistics
     
     def terminal(self):
-        return self.pos == self.model.goal.pos
+        return all(box.pos == self.model.goal.pos for box in self.model.boxes)
